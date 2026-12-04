@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (Additional Genes: MT-TV and SURF1 Scope Confirmed)
+
+- MT-TV and SURF1 change from `scope unresolved` to `includes neuropathy`. Asked whether ClinGen's lumped mitochondrial disease curations cover the CMT forms, Shamima Rahman (UCL) answered a provisional yes on December 3, and Elizabeth McCormick, who coordinates the Mitochondrial Diseases panel, confirmed on December 4 that the panel sees the CMT phenotypes as part of the primary mitochondrial disease spectrum. That covers CMTMA1 (m.1661A>G, OMIM:500013) for MT-TV, Definitive, 2023-04-03, and CMT4K (OMIM:616684) for SURF1, Definitive, 2024-10-17, which the 2019 Leigh syndrome curation had excluded. Both genes stay on this list; the main table follows the CMT panel only.
+- No gene is now marked `scope unresolved`.
+
 ## 2026-11-23 (Stable Name Order and Refresh)
 
 - `tools/build-subtypes.py` now sorts Monarch's terms by Mondo ID before building each gene's lists. Monarch returns them in no fixed order, so subtype names, Mondo IDs, OMIM IDs, and notes changed order between runs; two builds from separate fetches now produce identical files. This reorders names in about a dozen rows once (for example, GARS1 now reads "dHMN5A; CMT2D").
