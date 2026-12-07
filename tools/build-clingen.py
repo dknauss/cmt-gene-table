@@ -78,6 +78,14 @@ def main():
         w.writeheader()
         for row in out:
             w.writerow({k: row.get(k, "") for k in FIELDS})
+    if not path:
+        from manifest import record
+        record("ClinGen gene-disease validity", "main table: curations, ratings, dates, report links",
+               # The file is generated on request, so its date is only the download
+               # date, not a release. The newest classification date shows how
+               # current the CMT panel's rows are.
+               f"newest CMT panel classification {max(r['classification_date'] for r in out)}",
+               len(out), SOURCE)
     print(f"{len(out)} curations, {len({r['gene'] for r in out})} genes; ClinGen {created}")
 
 

@@ -9,12 +9,13 @@ to the curation they belong to, instead of to the whole gene.
 Reads data/clingen-cmt.csv, fetches each curation's report page (cached in
 cache/clingen/), and writes data/clingen-phenotypes.csv.
 """
-import csv, html, os, re, sys, time, urllib.request
+import csv, html, json, os, re, sys, time, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 D, C = os.path.join(ROOT, "data"), os.path.join(ROOT, "cache", "clingen")
 os.makedirs(C, exist_ok=True)
 REFRESH = "--refresh" in sys.argv
+FETCHED = []
 MIM = re.compile(r"MIM:(\d+)\s*-\s*(.+?)(?=\s+MIM:\d+\s*-|$)")
 
 
@@ -33,6 +34,7 @@ def page(url):
                     raise
                 time.sleep(3 * (attempt + 1))
         open(path, "wb").write(body)
+        FETCHED.append(url)
         time.sleep(0.5)
     return open(path, encoding="utf-8", errors="replace").read()
 
@@ -65,3 +67,12 @@ with open(os.path.join(D, "clingen-phenotypes.csv"), "w", newline="", encoding="
     w.writeheader()
     w.writerows(out)
 print(f"{len(out)} curations; {sum(1 for o in out if o['included_omim'])} list included MIM phenotypes")
+if FETCHED and len(FETCHED) == len(rows):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from manifest import record
+    # The pages carry no version, so a hash of what was read from them stands in:
+    # it changes only when an included or excluded phenotype changes.
+    import hashlib
+    digest = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()[:12]
+    record("ClinGen curation report pages", "included and excluded OMIM phenotypes per curation",
+           f"no version given; content hash {digest}", len(FETCHED), "https://search.clinicalgenome.org/kb/gene-validity")

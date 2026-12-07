@@ -28,3 +28,9 @@ for hid, sym in genes:
 os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "site", "gene-aliases.json"), "w"), indent=1, sort_keys=True)
 print(f"{len(out)} genes with aliases")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from manifest import record
+info = json.load(urllib.request.urlopen(urllib.request.Request("https://rest.genenames.org/info", headers={"Accept": "application/json"}), timeout=30))
+record("HGNC", "previous gene symbols for the page search", "last modified " + info.get("lastModified", "not stated")[:10],
+       len(genes), "https://rest.genenames.org/")

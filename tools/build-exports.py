@@ -10,6 +10,7 @@ Writes to dist/ (not committed):
   dist/index.html           the GitHub Pages site: searchable table and downloads
   dist/candidate-genes.csv  the separate candidate list, unchanged (also .json)
   dist/candidate-genes-excluded.csv  screened genes left out of it, with reasons
+  dist/source-versions.csv  which version of each outside source the build used
 
 The column descriptions come from the column tables in README.md, so the
 README stays the single place to edit them. The build stops if a gene is in
@@ -227,6 +228,17 @@ def build_datapackage(rows, fields, guide, ver, cand):
                 "fields": [{"name": f, "type": "date" if f == "date_checked" else "string"} for f in cand["excluded_fields"]],
                 "primaryKey": ["gene"],
             },
+        }, {
+            "name": "source-versions",
+            "path": "source-versions.csv",
+            "format": "csv",
+            "mediatype": "text/csv",
+            "encoding": "utf-8",
+            "description": "Which version of each outside source the build used, and when it was downloaded.",
+            "schema": {
+                "fields": [{"name": f, "type": "string", "description": f"{cand['sv_guide'][f][1]}"} for f in cand["sv_fields"]],
+                "primaryKey": ["source"],
+            },
         }],
     }
 
@@ -359,6 +371,10 @@ def main():
         reader = csv.DictReader(fh)
         cand["excluded_fields"], cand["excluded"] = reader.fieldnames, list(reader)
     cand["guide"] = column_guide(cand["fields"], start="### Candidate Columns")
+    vpath = os.path.join(ROOT, "data", "source-versions.csv")
+    with open(vpath, encoding="utf-8", newline="") as fh:
+        cand["sv_fields"] = csv.DictReader(fh).fieldnames
+    cand["sv_guide"] = column_guide(cand["sv_fields"], start="### Source Versions")
     both = {r["hgnc_id"] for r in rows} & {r["hgnc_id"] for r in cand["rows"]}
     both |= {r["hgnc_id"] for r in cand["rows"]} & {r["hgnc_id"] for r in cand["excluded"]}
     if both:
@@ -370,6 +386,7 @@ def main():
     build_xlsx(rows, fields, guide, ver, os.path.join(DIST, "cmt-genes.xlsx"), cand)
     shutil.copyfile(cpath, os.path.join(DIST, "candidate-genes.csv"))
     shutil.copyfile(epath, os.path.join(DIST, "candidate-genes-excluded.csv"))
+    shutil.copyfile(vpath, os.path.join(DIST, "source-versions.csv"))
     with open(os.path.join(DIST, "candidate-genes.json"), "w", encoding="utf-8") as fh:
         json.dump(cand["rows"], fh, ensure_ascii=False, indent=1)
         fh.write("\n")

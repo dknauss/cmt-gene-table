@@ -1,0 +1,10 @@
+{"id": "CNTNAP1-families", "gene": "CNTNAP1", "claim": "families_reported=8; families_overlap=overlap possible", "pmids": ["27818385", "28374019", "29511323", "40519116"]}
+{"id": "SARS1-families", "gene": "SARS1", "claim": "families_reported=3; families_overlap=no sign of overlap", "pmids": ["36088542", "37706277"]}
+{"id": "CFAP276-families", "gene": "CFAP276", "claim": "families_reported=blank (none stated); families_overlap=overlap stated", "pmids": ["31199454", "32592472"]}
+{"id": "POLR3B-families", "gene": "POLR3B", "claim": "families_reported=6; families_overlap=overlap stated", "pmids": ["33417887", "35395209", "35482004"]}
+{"id": "TECPR2-families", "gene": "TECPR2", "claim": "families_reported=3; families_overlap=distinct stated", "pmids": ["23176824", "26542466"]}
+{"id": "DHTKD1-families", "gene": "DHTKD1", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["23141294"]}
+{"id": "VCP-families", "gene": "VCP", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["25125609"]}
+{"id": "PCK2-families", "gene": "PCK2", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["36845668"]}
+{"id": "MPV17-families", "gene": "MPV17", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["26437932"]}
+{"id": "COX6A1-families", "gene": "COX6A1", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["25152455"]}

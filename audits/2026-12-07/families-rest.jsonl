@@ -1,0 +1,49 @@
+{"id": "AIFM1-families", "gene": "AIFM1", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["23217327"]}
+{"id": "AKAP6-families", "gene": "AKAP6", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["42993336"]}
+{"id": "ARHGAP19-families", "gene": "ARHGAP19", "claim": "families_reported=20; families_overlap=single paper", "pmids": ["41086021"]}
+{"id": "BAG3-families", "gene": "BAG3", "claim": "families_reported=1; families_overlap=no sign of overlap", "pmids": ["22734908", "28754666", "37907725"]}
+{"id": "CCT5-families", "gene": "CCT5", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["16399879"]}
+{"id": "COX18-families", "gene": "COX18", "claim": "families_reported=3; families_overlap=single paper", "pmids": ["40830826"]}
+{"id": "DARS2-families", "gene": "DARS2", "claim": "families_reported=3; families_overlap=single paper", "pmids": ["40814755"]}
+{"id": "DCAF8-families", "gene": "DCAF8", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["24500646"]}
+{"id": "DCTN1-families", "gene": "DCTN1", "claim": "families_reported=blank (none stated); families_overlap=no sign of overlap", "pmids": ["12627231", "19136952"]}
+{"id": "DGAT2-families", "gene": "DGAT2", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["26786738"]}
+{"id": "DHX9-families", "gene": "DHX9", "claim": "families_reported=blank (none stated); families_overlap=single paper", "pmids": ["37467750"]}
+{"id": "DNMT1-families", "gene": "DNMT1", "claim": "families_reported=4; families_overlap=single paper", "pmids": ["21532572"]}
+{"id": "DRP2-families", "gene": "DRP2", "claim": "families_reported=7; families_overlap=overlap possible", "pmids": ["26227883", "29473052", "38513194"]}
+{"id": "EMILIN1-families", "gene": "EMILIN1", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["31978608"]}
+{"id": "GBF1-families", "gene": "GBF1", "claim": "families_reported=4; families_overlap=single paper", "pmids": ["32937143"]}
+{"id": "GNE-families", "gene": "GNE", "claim": "families_reported=blank (none stated); families_overlap=no sign of overlap", "pmids": ["33094863", "38674419"]}
+{"id": "HARS1-families", "gene": "HARS1", "claim": "families_reported=4; families_overlap=distinct stated", "pmids": ["22930593", "26072516"]}
+{"id": "HK1-families", "gene": "HK1", "claim": "families_reported=blank (none stated); families_overlap=single paper", "pmids": ["19536174"]}
+{"id": "JAG1-families", "gene": "JAG1", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["32065591"]}
+{"id": "KARS1-families", "gene": "KARS1", "claim": "families_reported=blank (none stated); families_overlap=single paper", "pmids": ["20920668"]}
+{"id": "KIF1A-families", "gene": "KIF1A", "claim": "families_reported=4; families_overlap=single paper", "pmids": ["21820098"]}
+{"id": "LMNA-families", "gene": "LMNA", "claim": "families_reported=3; families_overlap=single paper", "pmids": ["11799477"]}
+{"id": "LRP12-families", "gene": "LRP12", "claim": "families_reported=44; families_overlap=overlap possible", "pmids": ["37339631", "39013564"]}
+{"id": "MT-TV-families", "gene": "MT-TV", "claim": "families_reported=2; families_overlap=no sign of overlap", "pmids": ["32715519", "38371303"]}
+{"id": "MYO9B-families", "gene": "MYO9B", "claim": "families_reported=3; families_overlap=no sign of overlap", "pmids": ["36260368", "40382695"]}
+{"id": "NAGLU-families", "gene": "NAGLU", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["25818867"]}
+{"id": "NDRG1-families", "gene": "NDRG1", "claim": "families_reported=blank (none stated); families_overlap=overlap possible", "pmids": ["10831399", "39201732"]}
+{"id": "PDXK-families", "gene": "PDXK", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["31187503"]}
+{"id": "PIGG-families", "gene": "PIGG", "claim": "families_reported=6; families_overlap=single paper", "pmids": ["39444079"]}
+{"id": "PNKP-families", "gene": "PNKP", "claim": "families_reported=5; families_overlap=single paper", "pmids": ["30039206"]}
+{"id": "POLR3A-families", "gene": "POLR3A", "claim": "families_reported=8; families_overlap=single paper", "pmids": ["42260910"]}
+{"id": "PRDM12-families", "gene": "PRDM12", "claim": "families_reported=11; families_overlap=single paper", "pmids": ["26005867"]}
+{"id": "PRPS1-families", "gene": "PRPS1", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["17701900"]}
+{"id": "RCC1-families", "gene": "RCC1", "claim": "families_reported=12; families_overlap=single paper", "pmids": ["40683276"]}
+{"id": "REEP1-families", "gene": "REEP1", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["22703882"]}
+{"id": "RTN2-families", "gene": "RTN2", "claim": "families_reported=7; families_overlap=single paper", "pmids": ["38527963"]}
+{"id": "SCN9A-families", "gene": "SCN9A", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["23596073"]}
+{"id": "SIGMAR1-families", "gene": "SIGMAR1", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["26078401"]}
+{"id": "SLC12A6-families", "gene": "SLC12A6", "claim": "families_reported=3; families_overlap=single paper", "pmids": ["31439721"]}
+{"id": "SLC5A6-families", "gene": "SLC5A6", "claim": "families_reported=3; families_overlap=single paper", "pmids": ["35013551"]}
+{"id": "SOD1-families", "gene": "SOD1", "claim": "families_reported=1; families_overlap=no sign of overlap", "pmids": ["22475618", "39932579"]}
+{"id": "SPG11-families", "gene": "SPG11", "claim": "families_reported=12; families_overlap=single paper", "pmids": ["26556829"]}
+{"id": "SPTAN1-families", "gene": "SPTAN1", "claim": "families_reported=3; families_overlap=single paper", "pmids": ["31332438"]}
+{"id": "SURF1-families", "gene": "SURF1", "claim": "families_reported=2; families_overlap=single paper", "pmids": ["24027061"]}
+{"id": "TFG-families", "gene": "TFG", "claim": "families_reported=4; families_overlap=single paper", "pmids": ["22883144"]}
+{"id": "TRIM2-families", "gene": "TRIM2", "claim": "families_reported=blank (none stated); families_overlap=single paper", "pmids": ["23562820"]}
+{"id": "UBA5-families", "gene": "UBA5", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["32179706"]}
+{"id": "VRK1-families", "gene": "VRK1", "claim": "families_reported=1; families_overlap=single paper", "pmids": ["30847374"]}
+{"id": "VWA1-families", "gene": "VWA1", "claim": "families_reported=15; families_overlap=single paper", "pmids": ["33559681"]}
