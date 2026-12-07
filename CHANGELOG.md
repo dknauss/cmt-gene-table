@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (Additional Genes: Later Family Reports)
+
+- Four genes counted at one family had later reports the table didn't cite. A PubMed search turned up one more family or patient for each: DHTKD1 (2021), NAGLU (2023), and VCP (2020) go from 1 to 2, and TRIM2 goes from 1 to 4 (one patient in 2015 and two in 2020). Each later report presents its patients as new, so all four are marked "distinct stated." The new PMIDs are cited in `more_pmids` and have rows in `data/candidate-paper-counts.csv`.
+- Not counted: a 2019 DHTKD1 pedigree whose authors found the variant didn't fit CMT2Q, a 2024 DHTKD1 letter with no abstract, and a 2019 KARS1 patient with a severe neurological disease rather than CMT.
+- DRP2 goes from 7 to 8. The man reported in 2015 now counts as one family, as one patient does elsewhere in the table, and the 2024 Spanish report shares no authors with his. Its paper row, and TRIM2's 2013 row, now give one family instead of "not stated."
+- 13 genes now stand at one family, down from 17. Of those 13, only KARS1 was searched for later reports.
+
 ## 2026-12-07 (Additional Genes: Family Counts, Second Rater)
 
 - OpenAI's Codex rated the same 25 table claims and 118 family judgements blind, as a second rater from another company. The two raters agreed on 17 of the 18 claims both could assess and on 111 of the 118 family judgements. Codex upheld every overlap category and the blank DCTN1 and GNE counts. Its ratings, the brief it worked from, and a script comparing the two raters are in `audits/2026-12-07/`.

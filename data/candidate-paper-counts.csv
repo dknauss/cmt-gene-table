@@ -20,9 +20,10 @@ DCTN1,12627231,2003,Puls,patients,not stated,not stated,linkage of a lower motor
 DCTN1,19136952,2009,Farrer,patients,8,not stated,five disease-segregating mutations affecting the CAP-Gly domain of dynactin (encoded by DCTN1) in eight families with Perry syndrome
 DGAT2,26786738,2016,Hong,patients,1,2,We examined a Korean family in which two individuals had an autosomal-dominant axonal CMT
 DHTKD1,23141294,2012,Xu,patients,1,8,a five-generation family of eight affected individuals
+DHTKD1,34571524,2021,Castro-Coyotl,patients,1,1,We present the case of a 10-year-old male patient
 DHX9,37467750,2023,Calame,patients,not stated,20 (CMT2 subset not stated),"we identified 20 individuals with de novo, ultra-rare, heterozygous missense or loss-of-function (LoF) DHX9 variant alleles"
 DNMT1,21532572,2011,Klein,patients,4,not stated,c.1484A>G (p.Tyr495Cys) in two American kindreds and one Japanese kindred / in one European kindred
-DRP2,26227883,2015,Brennan,patients,not stated,1,Using exome sequencing in an individual with Charcot-Marie-Tooth disease
+DRP2,26227883,2015,Brennan,patients,1,1,Using exome sequencing in an individual with Charcot-Marie-Tooth disease
 DRP2,29473052,2018,Roda,patients,not stated,not stated,[no abstract in PubMed]
 DRP2,38513194,2024,Sivera,patients,7,9,includes 9 patients with Charcot-Marie-Tooth disease (CMT) with DRP2 germline variants / We identified 7 Spanish families
 EMILIN1,31978608,2020,Iacomino,patients,1,4,in four affected members of an autosomal dominant family presenting a distal motor neuropathy phenotype
@@ -44,6 +45,7 @@ MT-TV,38371303,2023,Cao,patients,1,4,we report a Chinese family harboring the m.
 MYO9B,36260368,2023,Cipriani,patients,2,not stated,"We identified rare, recessive variants in the MYO9B (myosin IX) gene in two families with CMT2"
 MYO9B,40382695,2025,Beheshtian,patients,1,3,three siblings of an Iranian family
 NAGLU,25818867,2015,Tétreault,patients,1,45 recruited (affected count not stated),We recruited a large French-Canadian family
+NAGLU,36648562,2023,Lopergolo,patients,1,1,Our report represents the second ever described case with dominant NAGLU-related neuropathy
 NDRG1,10831399,2000,Kalaydjieva,patients,not stated,not stated,the identification of the gene responsible for hereditary motor and sensory neuropathy-Lom (HMSNL)
 NDRG1,39201732,2024,Atkinson,patients,not stated,not stated,a large Bulgarian cohort of demyelinating CMT patients harboring recurrent and novel variants in the NDRG1 gene
 PCK2,36845668,2023,Sondheimer,patients,2,3,We identified three patients in two families with biallelic variants in PCK2
@@ -73,8 +75,11 @@ SURF1,24027061,2013,Echaniz-Laguna,patients,2,3,We found SURF1 mutations in 5% o
 TECPR2,23176824,2012,Oz-Levi,patients,3,5,We studied five individuals from three Jewish Bukharian families
 TECPR2,26542466,2016,Heimer,patients,"not stated (plural, 2 or more)",3,We report here 3 additional patients from unrelated non-Bukharian families
 TFG,22883144,2012,Ishiura,patients,4,not stated,two previously reported families and two new families / an identical c.854C>T (p.Pro285Leu) mutation in the TRK-fused gene (TFG) in the four families
-TRIM2,23562820,2013,Ylikallio,patients,not stated,1,compound heterozygous mutations in the tripartite motif containing 2 (TRIM2) gene in a patient with childhood-onset axonal neuropathy
+TRIM2,23562820,2013,Ylikallio,patients,1,1,compound heterozygous mutations in the tripartite motif containing 2 (TRIM2) gene in a patient with childhood-onset axonal neuropathy
+TRIM2,25893792,2015,Pehlivan,patients,1,1,a TRIM2 homozygous missense mutation (c.2000A>C; p.D667A) in a patient with peripheral neuropathy
+TRIM2,32815244,2020,Magri,patients,2,2,"We studied clinical, genetic and neurophysiological aspects of two unrelated CMT2 patients"
 UBA5,32179706,2020,Cabrera-Serrano,patients,1,not stated,We describe a large multigenerational consanguineous family presenting with a severe congenital neuropathy
 VCP,25125609,2014,Gonzalez,patients,1,not stated,a novel VCP mutation (p.Glu185Lys) segregating in an autosomal dominant Charcot-Marie-Tooth disease type 2 family
+VCP,32165109,2020,Gite,patients,1,3,We present a family with CMT type 2 with a novel heterozygous VCP variant
 VRK1,30847374,2019,Feng,patients,1 (one proband),not stated,The proband presented with juvenile onset of weakness in the distal lower extremities
 VWA1,33559681,2021,Pagnamenta,patients,15,17,"we identified 17 individuals from 15 families with an autosomal-recessive, non-length dependent, hereditary motor neuropathy"
