@@ -1,9 +1,15 @@
 gene,pmid,year,first_author,kind,families,individuals,abstract_quote
 AIFM1,23217327,2012,Rinaldi,patients,1,not stated,an affected individual from the originally described family
+AIFM1,28888069,2017,Hu,patients,1,not stated,We identified a family with a novel missense mutation (Phe210Leu) in AIFM1
+AIFM1,28975462,2017,Sancho,patients,1,2,"In two siblings, who suffer from an early childhood-onset axonal polyneuropathy with exclusive involvement of motor fibers"
+AIFM1,30031633,2018,Wang,patients,1,not stated,we report a novel missense variant of AIFM1 in a X-linked recessive Chinese family
+AIFM1,37173762,2023,Wang,patients,1,not stated,we enrolled a family with CMTX from the southeast region of China and identified a novel AIFM1 variant
+AIFM1,41957773,2026,Ferrer,patients,1,1,a novel hemizygous AIFM1 mutation c.1006G > A (E336K) in a male patient
 AKAP6,42993336,2026,Moghadam,patients,1,not stated,"Here, we present a family diagnosed with axonal sensorimotor polyneuropathy"
 ARHGAP19,41086021,2025,Dominik,patients,20,25,25 individuals from 20 unrelated families
 BAG3,22734908,2012,Jaffer,patients,not stated,4,we describe four patients with heterozygous BAG3 mutations
 BAG3,28754666,2018,Shy,patients,not stated,not stated,[no abstract in PubMed]
+BAG3,31853710,2020,Fu,patients,1,2,we describe two patients with adult-onset and moderate CMT in a Chinese family
 BAG3,37907725,2024,de Fuenmayor-Fernández de la Hoz,patients,1,8,eight affected individuals from a single family
 CCT5,16399879,2006,Bouhouche,patients,1,4,A consanguineous Moroccan family with four patients
 CFAP276,31199454,2019,Sun,patients,not stated,not stated,the identification of two heterozygous missense mutations in the C1orf194 gene
@@ -27,6 +33,7 @@ DRP2,26227883,2015,Brennan,patients,1,1,Using exome sequencing in an individual 
 DRP2,29473052,2018,Roda,patients,not stated,not stated,[no abstract in PubMed]
 DRP2,38513194,2024,Sivera,patients,7,9,includes 9 patients with Charcot-Marie-Tooth disease (CMT) with DRP2 germline variants / We identified 7 Spanish families
 EMILIN1,31978608,2020,Iacomino,patients,1,4,in four affected members of an autosomal dominant family presenting a distal motor neuropathy phenotype
+EMILIN1,40909027,2025,Anandan,patients,1,1,We report a case of axonal hereditary motor sensory neuropathy associated with a mutation in the EMILIN1 gene
 GBF1,32937143,2020,Mendoza-Ferreira,patients,4,7,four unrelated families with individuals affected by sporadic or dominant HMN/CMT2 / Genomic sequencing analyses in seven affected individuals
 GNE,33094863,2021,Grecu,patients,not stated,3,We describe three patients displaying motor neuropathy in association with GNE mutations
 GNE,38674419,2024,Tamanna,patients,not stated,6,six independent distal myopathy patients with or without peripheral neuropathy
@@ -60,11 +67,21 @@ PRDM12,26005867,2015,Chen,patients,11,not stated,10 different homozygous mutatio
 PRPS1,17701900,2007,Kim,patients,2,not stated,missense mutations at conserved amino acids in the PRPS1 gene on Xq22.3 in two families
 RCC1,40683276,2025,Harkness,patients,12,24,"we identified 24 individuals from 12 families who had severe, acute-onset axonal neuropathy following infection"
 REEP1,22703882,2012,Beetz,patients,1,2 sequenced (total affected not stated),In a family with both autosomal-dominant dHMN and dHMN type V (dHMN/dHMN-V) present in three generations
+REEP1,29124833,2018,Bock,patients,1,not stated,In a family with autosomal dominant Charcot-Marie-Tooth disease type 2
 RTN2,38527963,2024,Maroofian,patients,7,14,14 individuals from seven consanguineous families with distal hereditary motor neuropathy (dHMN)
 SARS1,36088542,2023,He,patients,3,16,Whole-exome sequencing was performed in 16 patients and 14 unaffected members of 3 unrelated families
 SARS1,37706277,2023,Record,patients,not stated,not stated,[no abstract in PubMed]
 SCN9A,23596073,2013,Yuan,patients,2,2 patients (plus one sister),"A homozygous mutation, c.3993delGinsTT, was identified in exon 22 of SCN9A from 2 patients/families"
 SIGMAR1,26078401,2015,Li,patients,1,2 sequenced (total affected not stated),a consanguineous Chinese family segregating distal hereditary motor neuropathy (dHMN)
+SIGMAR1,27402882,2016,Gregianin,patients,2,not stated,two novel homozygous mutations in the SIGMAR1 gene (p.E138Q and p.E150K) in two distinct Italian families
+SIGMAR1,28503617,2016,Lee,patients,1,not stated,a second consanguineous family with distal hereditary motor neuropathy due to a homozygous c.151+1G>T variant
+SIGMAR1,29115704,2018,Nandhagopal,patients,1,not stated,We report an extended consanguineous Omani family segregating dHMN with pyramidal signs
+SIGMAR1,30079398,2018,Almendra,patients,1,1,"We present the case of a female patient, of 37-years-old, with distal muscle weakness"
+SIGMAR1,31511340,2020,Ververis,patients,7,30,27 patients from 7 previously described consanguineous families and 3 newly ascertained patients
+SIGMAR1,32600828,2020,Ma,patients,1,1,Whole exome sequencing identified two novel variants in the SIGMAR1 gene in the proband
+SIGMAR1,36222432,2022,Frezatti,patients,1,1,We report a sporadic case of a patient
+SIGMAR1,40309037,2025,Yu,patients,1,1,a 16-year-old East Asian Chinese girl with a novel mutation in the SIGMAR1 gene
+SIGMAR1,42641169,2026,Kodama,patients,5,6,identified in six patients from five unrelated families
 SLC12A6,31439721,2020,Park,patients,3,3,We identified heterozygous de novo variants in SLC12A6 in three unrelated patients with intermediate CMT
 SLC5A6,35013551,2022,Holling,patients,3,5,reporting five individuals from three families with motor neuropathies
 SOD1,22475618,2012,Østern,patients,1,not stated,a large Norwegian kindred with a condition that clinically had been classified as Charcot Marie Tooth type 2
@@ -81,5 +98,13 @@ TRIM2,32815244,2020,Magri,patients,2,2,"We studied clinical, genetic and neuroph
 UBA5,32179706,2020,Cabrera-Serrano,patients,1,not stated,We describe a large multigenerational consanguineous family presenting with a severe congenital neuropathy
 VCP,25125609,2014,Gonzalez,patients,1,not stated,a novel VCP mutation (p.Glu185Lys) segregating in an autosomal dominant Charcot-Marie-Tooth disease type 2 family
 VCP,32165109,2020,Gite,patients,1,3,We present a family with CMT type 2 with a novel heterozygous VCP variant
+VRK1,27281532,2016,Stoll,patients,1,2,in 2 siblings with adult onset distal spinal muscular atrophy (SMA)
 VRK1,30847374,2019,Feng,patients,1 (one proband),not stated,The proband presented with juvenile onset of weakness in the distal lower extremities
+VRK1,31090908,2019,El-Bazzal,patients,1,2,"two new compound heterozygous mutations in VRK1 ... in two siblings from a Lebanese family, affected with dHMN"
+VRK1,31837156,2020,Greenbaum,patients,2,2,length-dependent motor neuropathy from unrelated consanguineous families of Moroccan Jewish descent
+VRK1,32365420,2020,Marcos,patients,1,1,A novel homozygous recessive mutation in the human VRK1 gene ... in a patient presenting since childhood a progressive distal sensorimotor neuropathy
+VRK1,38554151,2024,Campos-Díaz,patients,1,1,A case with dHMN carrying two novel VRK1 gene variants
+VRK1,41368038,2025,Siriniwasa,patients,1,1,A 29-year-old man born to consanguineous parents
+VRK1,41994224,2026,Xu,patients,8,not stated,Eight families were identified from a cohort of 351 families with axonal CMTR
+VRK1,42449472,2026,de Albuquerque Bueno,patients,5,9,a cohort of nine patients from five unrelated families
 VWA1,33559681,2021,Pagnamenta,patients,15,17,"we identified 17 individuals from 15 families with an autosomal-recessive, non-length dependent, hereditary motor neuropathy"

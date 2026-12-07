@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (Additional Genes: Later Family Reports for the Other Single-Family Genes)
+
+- PubMed was searched (gene symbol in title or abstract, with neuropathy terms) for the 12 genes still counted at one family. A later report counts only if its abstract labels the patients with the row's disease or plainly as CMT or distal hereditary motor neuropathy (including distal SMA), and states the link without hedging. Reports labelled ALS, motor neuron disease, proximal SMA, myopathy, encephalopathy, or deafness alone aren't counted, and neither is a count one abstract gives for another paper's families.
+- Changes: SIGMAR1 1 to 21 (seven Jerash families in Jordan that share a founder variant, plus 14 from other countries), VRK1 1 to 20 (eight in a 2026 Chinese cohort, plus families from Brazil, Israel, Lebanon, Spain, and Australia), AIFM1 1 to 6, and BAG3, EMILIN1, and REEP1 1 to 2. The new PMIDs are cited in `more_pmids` and have rows in `data/candidate-paper-counts.csv`.
+- Searched and left at one: AKAP6, DCAF8, and DGAT2 (no later report), CCT5 (a different phenotype with a possibly pathogenic variant), UBA5 (epilepsy and hypomyelination), and SOD1 (a report that says only that the variant may be linked). Each `families_note` now records the search.
+- Seven genes now stand at one family, and eight at ten or more. These counts come from a full search, while most others still come from the papers first cited, so they aren't directly comparable. Neither rater has checked them.
+
 ## 2026-12-07 (Additional Genes: Later Family Reports)
 
 - Four genes counted at one family had later reports the table didn't cite. A PubMed search turned up one more family or patient for each: DHTKD1 (2021), NAGLU (2023), and VCP (2020) go from 1 to 2, and TRIM2 goes from 1 to 4 (one patient in 2015 and two in 2020). Each later report presents its patients as new, so all four are marked "distinct stated." The new PMIDs are cited in `more_pmids` and have rows in `data/candidate-paper-counts.csv`.
