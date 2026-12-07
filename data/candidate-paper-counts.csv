@@ -15,22 +15,37 @@ CCT5,16399879,2006,Bouhouche,patients,1,4,A consanguineous Moroccan family with 
 CFAP276,31199454,2019,Sun,patients,not stated,not stated,the identification of two heterozygous missense mutations in the C1orf194 gene
 CFAP276,32592472,2020,Huang,no patients,not stated,not stated,we further investigated the function and pathogenic mechanism of C1or194 by generating C1orf194 knockout (KO) mice
 CNTNAP1,27818385,2016,Vallat,patients,2,3,"three patients from two unrelated, non-consanguineous families"
+CNTNAP1,27668699,2017,Mehta,patients,1,1,we identified a novel CNTNAP1 homozygous missense mutation (p.Arg388Pro) in the proband
 CNTNAP1,28374019,2017,Hengel,patients,2,5,3 novel CNTNAP1 mutations in 5 patients from 2 families
 CNTNAP1,29511323,2018,Low,patients,6,7,We report 7 additional patients ascertained through exome sequencing / 9 novel CNTNAP1 variants in 6 families
+CNTNAP1,29882456,2018,Conant,patients,1,1,These 2 families illustrate severe progressive peripheral demyelinating neuropathy
+CNTNAP1,30686628,2019,Lesmana,patients,1,2,"A novel, heterozygous compound mutation of CNTNAP1 was identified in both siblings."
+CNTNAP1,35058287,2022,Ravikumar,patients,1,1,confirmed CHN as the aetiology for this floppy neonate
+CNTNAP1,39583069,2024,Wang,patients,1,1,"revealed a novel mutation in the CNTNAP1 gene, consistent with a diagnosis of CHN3"
 CNTNAP1,40519116,2025,Krygier,patients,not stated,2,"We describe two brothers, seven and 13 years old"
 COX18,40830826,2026,Armirola-Ricaurte,patients,3,8,four affected individuals from three families / All eight affected individuals presented with axonal CMT
 COX6A1,25152455,2014,Tamiya,patients,2,not stated,For two consanguineous families with CMT (axonal and mixed phenotypes)
+COX6A1,41044399,2026,Cai,patients,1,1,WES revealed a rare homozygous COX6A1 variant
 DARS2,40814755,2025,Estévez-Arias,patients,3,5,5 individuals from 3 unrelated families
 DCAF8,24500646,2014,Klein,patients,1,11 members studied (affected count not stated),We studied 11 members of a previously described HMSN2 family
 DCTN1,12627231,2003,Puls,patients,not stated,not stated,linkage of a lower motor neuron disease to a region of 4 Mb at chromosome 2p13
 DCTN1,19136952,2009,Farrer,patients,8,not stated,five disease-segregating mutations affecting the CAP-Gly domain of dynactin (encoded by DCTN1) in eight families with Perry syndrome
+DCTN1,27573046,2016,Hwang,patients,2,not stated,the DCTN1 p.G59S mutation was identified in two unrelated families
+DCTN1,32023010,2020,Tian,patients,1,1,two novel DCTN1 mutations causing different phenotypes: (1) early-onset distal hereditary motor neuropathy plus congenital foot malformation
+DCTN1,33443672,2021,Zhang,patients,1,not stated,a novel heterozygous mutation in DCTN1 which caused both dHMN7B and Perry syndrome from a Chinese family
+DCTN1,34615428,2022,He,patients,1,2,"identified in two patients, who manifested dHMN and ALS, respectively, in an affected family"
+DCTN1,39395070,2025,Pasutharnchat,patients,1,6,This study examines six patients from a Thai family carrying the p.Gly59Ser mutation in DCTN1
 DGAT2,26786738,2016,Hong,patients,1,2,We examined a Korean family in which two individuals had an autosomal-dominant axonal CMT
 DHTKD1,23141294,2012,Xu,patients,1,8,a five-generation family of eight affected individuals
 DHTKD1,34571524,2021,Castro-Coyotl,patients,1,1,We present the case of a 10-year-old male patient
 DHX9,37467750,2023,Calame,patients,not stated,20 (CMT2 subset not stated),"we identified 20 individuals with de novo, ultra-rare, heterozygous missense or loss-of-function (LoF) DHX9 variant alleles"
 DNMT1,21532572,2011,Klein,patients,4,not stated,c.1484A>G (p.Tyr495Cys) in two American kindreds and one Japanese kindred / in one European kindred
+DNMT1,25678562,2015,Baets,patients,9,45 affected subjects,nine newly identified HSAN1E kinships (45 affected subjects)
+DNMT1,27277422,2016,Fox,patients,1,1,"previously unreported frameshift mutation, c.1635_1637delCAA p.(Asn545del) in the DNMT1 gene exon 20"
+DNMT1,37199681,2023,Menon,patients,1,1,We describe a novel variant in DNMT1 and confirm that an overlapping HSN1E-cerebellar phenotype can occur.
 DRP2,26227883,2015,Brennan,patients,1,1,Using exome sequencing in an individual with Charcot-Marie-Tooth disease
 DRP2,29473052,2018,Roda,patients,not stated,not stated,[no abstract in PubMed]
+DRP2,31217940,2019,Tahmasebi-Birgani,patients,1,2,we tried to find the genetic cause of the neuropathy in two Iranian brothers using WES
 DRP2,38513194,2024,Sivera,patients,7,9,includes 9 patients with Charcot-Marie-Tooth disease (CMT) with DRP2 germline variants / We identified 7 Spanish families
 EMILIN1,31978608,2020,Iacomino,patients,1,4,in four affected members of an autosomal dominant family presenting a distal motor neuropathy phenotype
 EMILIN1,40909027,2025,Anandan,patients,1,1,We report a case of axonal hereditary motor sensory neuropathy associated with a mutation in the EMILIN1 gene
@@ -39,14 +54,23 @@ GNE,33094863,2021,Grecu,patients,not stated,3,We describe three patients display
 GNE,38674419,2024,Tamanna,patients,not stated,6,six independent distal myopathy patients with or without peripheral neuropathy
 HARS1,22930593,2013,Vester,patients,not stated,1,"In addition to the patient with peripheral neuropathy, p.Arg137Gln HARS was detected in three individuals by genome-wide exome sequencing"
 HARS1,26072516,2015,Safka Brozkova,patients,4,not stated,segregating with autosomal dominant peripheral neuropathy in four unrelated families
+HARS1,39352000,2024,Wilhelm,patients,1,1,"Here we describe a novel HARS variant, c.412T>C; p.Y138H, identified through a CMT gene panel in a patient with peripheral neuropathy."
 HK1,19536174,2009,Hantke,patients,not stated,not stated,segregating with the disease in affected families
+HK1,23996628,2013,Gabrikova,patients,2,not stated,mutation g.9712G>C in the HK1 (NM_033498) gene in the other two families
+HK1,34193129,2021,Kanwal,patients,1,not stated (one of five Pakistani families),c.19C > T (p.Arg7*) in HK1
+HK1,38301092,2023,Goleyjani Moghadam,patients,1,1,the same Arg7* variant is recently observed in another unrelated Pakistani CMT patient
 JAG1,32065591,2020,Sullivan,patients,2,not stated,in 2 unrelated families with the hereditary axonal neuropathy Charcot-Marie-Tooth disease type 2
 KARS1,20920668,2010,McLaughlin,patients,1,2,both functional variants were found in a single patient with CMT disease
 KIF1A,21820098,2011,Rivière,patients,4,not stated,a consanguineous Afghan family affected by HSANII / truncating mutations in three additional families
 LMNA,11799477,2002,De Sandre-Giovannoli,patients,3,not stated,"linkage to chromosome 1q21.2-q21.3 in two families / additional patients with CMT2 from a third, unrelated family"
+LMNA,18549403,2008,Hamadouche,patients,25,42,in 42 individuals affected with CMT2B1 from 25 Algerian families
 LRP12,37339631,2023,Kume,patients,"5 (ALS, not neuropathy)",2 simplex individuals; others not stated,CGG repeat expansion in LRP12 in five families and two simplex individuals
 LRP12,39013564,2025,Hobara,patients,44,44,We identified CGG repeat expansions in LRP12 from 44 cases / 2424 unrelated Japanese patients
 MPV17,26437932,2015,Choi,patients,2,2,A novel homozygous MPV17 mutation in two families with axonal sensorimotor polyneuropathy
+MPV17,30298599,2019,Baumann,patients,2,5,we describe five additional patients from two unrelated families with sensorimotor axonal neuropathy
+MPV17,39461114,2024,Ababneh,patients,1,1,from a Charcot-Marie-Tooth disease type 2EE (CMT2EE) patient with a homozygous missense mutation in the MPV17 gene
+MPV17,40869966,2025,Ipek,patients,1,1,"Other variants were identified in the NEFH (CMT2CC), DYNC1H1 (CMT2O), and MPV17 (CMT2EE) genes."
+MPV17,42924061,2026,Europa,patients,1,4,Compound heterozygous MPV17 variants (p.Gln36Ter; p.Arg125Trp) were found in four probands of African ancestry with CMT2 or CMTi
 MT-TV,32715519,2020,Fay,patients,1,not stated,"a mutation in the mt-tRNAVal , in a Venezuelan family"
 MT-TV,38371303,2023,Cao,patients,1,4,we report a Chinese family harboring the m.1661A>G variant / four affected family members
 MYO9B,36260368,2023,Cipriani,patients,2,not stated,"We identified rare, recessive variants in the MYO9B (myosin IX) gene in two families with CMT2"
@@ -54,24 +78,48 @@ MYO9B,40382695,2025,Beheshtian,patients,1,3,three siblings of an Iranian family
 NAGLU,25818867,2015,Tétreault,patients,1,45 recruited (affected count not stated),We recruited a large French-Canadian family
 NAGLU,36648562,2023,Lopergolo,patients,1,1,Our report represents the second ever described case with dominant NAGLU-related neuropathy
 NDRG1,10831399,2000,Kalaydjieva,patients,not stated,not stated,the identification of the gene responsible for hereditary motor and sensory neuropathy-Lom (HMSNL)
+NDRG1,12872253,2003,Hunter,patients,1,1,"identified one novel disease-causing mutation, IVS8-1G>A (g.2290787G>A)"
+NDRG1,17142040,2007,Echaniz-Laguna,patients,1,not stated,a family without Gypsy ancestry
+NDRG1,23996628,2013,Gabrikova,patients,2,not stated,We detected mutation p.R148X (g.631C>T) in the NDRG1 (NM_006096.3) gene in two families
+NDRG1,24136616,2014,Okamoto,patients,1,3 individuals in one family,in three individuals from a Turkish family with CMT neuropathy
+NDRG1,27982524,2017,Piscosquito,patients,1,1,She had a novel homozygous NDRG1 frameshift mutation (c.739delC; p.His247ThrfsTer74).
+NDRG1,28776325,2017,Li,patients,2,not stated,"two homozygous missense variants in NDRG1, c.437T>C (p.Leu146Pro) and c.701G>A (p.Arg234Gln), in two Chinese CMT families"
+NDRG1,29724652,2018,Chen,patients,1,1,We report a Chinese man with a homozygous mutation c.675C > T of NDRG1 that resulted in Q185X
+NDRG1,35149926,2022,Pravinbabu,patients,1,1,We identified a novel deletion of nine nucleotides (c.537 + 2_537 + 10del) on the splice donor site of intron 8 in NDRG1 gene.
 NDRG1,39201732,2024,Atkinson,patients,not stated,not stated,a large Bulgarian cohort of demyelinating CMT patients harboring recurrent and novel variants in the NDRG1 gene
 PCK2,36845668,2023,Sondheimer,patients,2,3,We identified three patients in two families with biallelic variants in PCK2
 PDXK,31187503,2019,Chelban,patients,2,5,biallelic mutations in PDXK in 5 individuals from 2 unrelated families
+PDXK,32522499,2020,Keller,patients,1,2,We present two affected siblings carrying a novel biallelic missense PDXK variant with a similar phenotype
+PDXK,41888341,2026,Subbotin,patients,1,1,"reported a female patient with a novel missense variant (c.826G>C, p.(Ala276Pro)) found in compound heterozygous state"
 PIGG,39444079,2025,Record,patients,6,8,We present 8 patients from 6 families
+PIGG,43023633,2026,Segall,patients,1,1,"compound heterozygous PIGG variants: c.1515G>A, p.Trp505Ter (paternal) and c.2180G>A, p.Gly727Glu (maternal)."
 PNKP,30039206,2018,Leal,patients,5,5 unrelated subjects plus the large family (affected count not stated),five unrelated Costa Rican CMT2 subjects initially identified as being heterozygous for the same MED25 variant
 POLR3A,42260910,2026,Ramos,patients,8,11,We identified 11 patients across 8 unrelated families
+POLR3A,42658345,2026,Moghadam,patients,1,1,We present an additional case supporting an association between POLR3A dysfunction and Charcot-Marie-Tooth (CMT) disease.
 POLR3B,33417887,2021,Djordjevic,patients,6,6,We describe six unrelated individuals with de novo missense variants in POLR3B
+POLR3B,34666706,2021,Xue,patients,1,1,This work is the second report on POLR3B-related CMT.
 POLR3B,35395209,2022,Djordjevic,patients,not stated,not stated,[no abstract in PubMed]
 POLR3B,35482004,2022,Ando,patients,not stated,2,We identified de novo POLR3B heterozygous missense mutations in two patients
+POLR3B,37776383,2024,Lin,patients,1,not stated,One family with adolescent-onset pure CMT1 was diagnosed [POLR3B: c.2810G>A (p.R937Q)]
 PRDM12,26005867,2015,Chen,patients,11,not stated,10 different homozygous mutations in PRDM12 (encoding PRDI-BF1 and RIZ homology domain-containing protein 12) in subjects with CIP from 11 families
+PRDM12,38685849,2024,Ebrahimi,patients,1,1,we describe a novel homozygous mutation c.826_840dupTGCAACCGCCGCTTC (p.Cys276_Phe280dup) on exon 5 in the PRDM12 gene
 PRPS1,17701900,2007,Kim,patients,2,not stated,missense mutations at conserved amino acids in the PRPS1 gene on Xq22.3 in two families
+PRPS1,24285972,2013,Park,patients,1,3 affected males,A novel mutation of PRPS1 was identified in a CMTX5 family
+PRPS1,24528855,2014,Synofzik,patients,1,2,"We investigated a family with a novel PRPS1 mutation (c.830A > C, p.Gln277Pro)"
+PRPS1,30177296,2019,Nishikura,patients,1,2 siblings,We report two male siblings with peripheral neuropathy and prelingual sensorineural hearing loss who carried a novel c.319A>G (p.Ile107Val) PRPS1 missense mutation.
+PRPS1,31338985,2019,Lerat,patients,1,1,"A new hemizygous variant on chromosomic position X:106,882,604, in the PRPS1 gene, c.202A > T, p.(Met68Leu) was found."
+PRPS1,31434166,2019,Meng,patients,1,1,"We investigated a boy with a novel PRPS1 mutation (c.334G>C, p.V112L)"
+PRPS1,34803094,2022,Shirakawa,patients,1,1,We herein report a Japanese patient with CMTX5 who had a novel hemizygous mutation c.82 G>C in PRPS1.
 RCC1,40683276,2025,Harkness,patients,12,24,"we identified 24 individuals from 12 families who had severe, acute-onset axonal neuropathy following infection"
+RCC1,42781744,2026,Zhang,patients,6,10,we identified 10 individuals from six families with biallelic RCC1 missense variants who had previously developed axonal neuropathy
 REEP1,22703882,2012,Beetz,patients,1,2 sequenced (total affected not stated),In a family with both autosomal-dominant dHMN and dHMN type V (dHMN/dHMN-V) present in three generations
 REEP1,29124833,2018,Bock,patients,1,not stated,In a family with autosomal dominant Charcot-Marie-Tooth disease type 2
 RTN2,38527963,2024,Maroofian,patients,7,14,14 individuals from seven consanguineous families with distal hereditary motor neuropathy (dHMN)
 SARS1,36088542,2023,He,patients,3,16,Whole-exome sequencing was performed in 16 patients and 14 unaffected members of 3 unrelated families
 SARS1,37706277,2023,Record,patients,not stated,not stated,[no abstract in PubMed]
 SCN9A,23596073,2013,Yuan,patients,2,2 patients (plus one sister),"A homozygous mutation, c.3993delGinsTT, was identified in exon 22 of SCN9A from 2 patients/families"
+SCN9A,32219930,2020,Zhao,patients,2,not stated,two with congenital insensitivity to pain (CIP; namely HSAN IID)
+SCN9A,34090020,2021,Cintra,patients,3,3 probands,three unrelated probands carried biallelic loss-of-function mutations in SCN9A
 SIGMAR1,26078401,2015,Li,patients,1,2 sequenced (total affected not stated),a consanguineous Chinese family segregating distal hereditary motor neuropathy (dHMN)
 SIGMAR1,27402882,2016,Gregianin,patients,2,not stated,two novel homozygous mutations in the SIGMAR1 gene (p.E138Q and p.E150K) in two distinct Italian families
 SIGMAR1,28503617,2016,Lee,patients,1,not stated,a second consanguineous family with distal hereditary motor neuropathy due to a homozygous c.151+1G>T variant
@@ -83,7 +131,12 @@ SIGMAR1,36222432,2022,Frezatti,patients,1,1,We report a sporadic case of a patie
 SIGMAR1,40309037,2025,Yu,patients,1,1,a 16-year-old East Asian Chinese girl with a novel mutation in the SIGMAR1 gene
 SIGMAR1,42641169,2026,Kodama,patients,5,6,identified in six patients from five unrelated families
 SLC12A6,31439721,2020,Park,patients,3,3,We identified heterozygous de novo variants in SLC12A6 in three unrelated patients with intermediate CMT
+SLC12A6,33323309,2021,Shi,patients,1,1,we identified an autosomal-dominant (AD) heterozygous mutation in SLC12A6 in a Chinese patient with intermediate CMT
+SLC12A6,35733399,2022,Ando,patients,4,not stated,"In seven unrelated families, we identified one previously reported and three novel likely pathogenic SLC12A6 heterozygous variants"
+SLC12A6,36542484,2023,Løseth,patients,5,10,We describe five families from different regions in Norway with a late-onset autosomal-dominant hereditary polyneuropathy
 SLC5A6,35013551,2022,Holling,patients,3,5,reporting five individuals from three families with motor neuropathies
+SLC5A6,38816490,2024,Riley,patients,2,3,We report three additional affected individuals with biallelic SLC5A6 variants.
+SLC5A6,40396389,2025,Pi,patients,2,2,two independent patients with early onset axonal sensorimotor polyneuropathy and SMVTD
 SOD1,22475618,2012,Østern,patients,1,not stated,a large Norwegian kindred with a condition that clinically had been classified as Charcot Marie Tooth type 2
 SOD1,39932579,2025,Ando,patients,not stated,17,Seventeen patients with SOD1 pathogenic variants were identified
 SPG11,26556829,2016,Montecchiani,patients,12,not stated,we identified 15 ALS5/SPG11/KIAA1840 mutations in 12 families
@@ -91,7 +144,17 @@ SPTAN1,31332438,2019,Beijer,patients,3,not stated,in three separate dominant her
 SURF1,24027061,2013,Echaniz-Laguna,patients,2,3,We found SURF1 mutations in 5% of families (2/41) / All 3 patients with SURF1-associated CMT4
 TECPR2,23176824,2012,Oz-Levi,patients,3,5,We studied five individuals from three Jewish Bukharian families
 TECPR2,26542466,2016,Heimer,patients,"not stated (plural, 2 or more)",3,We report here 3 additional patients from unrelated non-Bukharian families
+TECPR2,33847017,2021,Neuser,patients,15,17,we identified 17 individuals from 15 families with bi-allelic TECPR2-variants
+TECPR2,39567938,2024,Moeinafshar,patients,1,2,We identified two new cases of HSAN9 with a shared novel variant of TECPR2
 TFG,22883144,2012,Ishiura,patients,4,not stated,two previously reported families and two new families / an identical c.854C>T (p.Pro285Leu) mutation in the TRK-fused gene (TFG) in the four families
+TFG,23553329,2013,Lee,patients,1,28,Twenty-eight individuals (12 men and 16 women) from a Korean family with HMSN-P.
+TFG,25098539,2014,Tsai,patients,1,27,a large Taiwanese family with a dominantly inherited adult-onset motor and sensory axonal neuropathy
+TFG,25725944,2015,Alavi,patients,1,16,an Iranian pedigree with 16 members affected with a neuromuscular disease
+TFG,27653917,2016,Khani,patients,1,not stated,Identification of a second Iranian HMSN-P pedigree
+TFG,31111683,2019,Khani,patients,1,not stated,we report the identification of p.(Gly269Val) in TFG as cause of CMT in a large Iranian pedigree
+TFG,32085962,2020,Fabrizi,patients,1,not stated,a three-generation Italian family
+TFG,32666699,2020,Wu,patients,1,8,a Chinese CMT2 pedigree with 8 affected cases and a novel TFG mutation
+TFG,35864671,2022,Ansari,patients,1,1,Proximal Dominant Hereditary Motor and Sensory Neuropathy with TFG Mutation: First Case Report from India.
 TRIM2,23562820,2013,Ylikallio,patients,1,1,compound heterozygous mutations in the tripartite motif containing 2 (TRIM2) gene in a patient with childhood-onset axonal neuropathy
 TRIM2,25893792,2015,Pehlivan,patients,1,1,a TRIM2 homozygous missense mutation (c.2000A>C; p.D667A) in a patient with peripheral neuropathy
 TRIM2,32815244,2020,Magri,patients,2,2,"We studied clinical, genetic and neurophysiological aspects of two unrelated CMT2 patients"
