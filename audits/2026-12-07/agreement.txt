@@ -1,0 +1,14 @@
+Claims compared: 25 (both raters could assess 18).
+Claims, assessable by both: agreement 94% (17 of 18), Cohen's kappa 0.00.
+Claim disagreements:
+  - DNM2-therapy_programs: Claude Partially supported; Codex Supported
+  - ITPR3-phenotype: Claude Supported; Codex Not assessable
+Family values compared: 118. Agreement 94% (111 of 118), Cohen's kappa -0.02.
+Family disagreements:
+  - CNTNAP1 count: Claude Supported; Codex Partially supported
+  - DCTN1 count: Claude Partially supported; Codex Supported
+  - GNE count: Claude Partially supported; Codex Supported
+  - KARS1 count: Claude Supported; Codex Unsupported
+  - PNKP count: Claude Supported; Codex Partially supported
+  - POLR3B count: Claude Supported; Codex Partially supported
+  - TECPR2 count: Claude Supported; Codex Partially supported
