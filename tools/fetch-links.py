@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import urllib.request
+from manifest import record
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CACHE = os.path.join(ROOT, "cache", "links")
@@ -43,6 +44,7 @@ PANELS = [
 ]
 RATING = {"3": "Green", "2": "Amber", "1": "Red", "0": "Red"}
 REFRESH = "--refresh" in sys.argv
+FETCHED = {}  # cache name -> Last-Modified header, for files downloaded this run
 
 
 def fetch(url, name):
@@ -50,7 +52,9 @@ def fetch(url, name):
     if REFRESH or not os.path.exists(path):
         os.makedirs(CACHE, exist_ok=True)
         req = urllib.request.Request(url, headers=UA)
-        body = urllib.request.urlopen(req, timeout=120).read()
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            body = resp.read()
+            FETCHED[name] = resp.headers.get("Last-Modified", "")
         with open(path, "wb") as f:
             f.write(body)
     raw = open(path, "rb").read()
@@ -82,6 +86,9 @@ def genereviews():
         if all("overview" in t.lower() for t, _ in items):
             text = "[overview only] " + text
         out[sym] = text
+    if GR_GENES in FETCHED:
+        record("GeneReviews", "genereviews column", "file dated " + (FETCHED[GR_GENES] or "not stated"),
+               len(out), GR_FTP + GR_GENES)
     return out
 
 
@@ -99,6 +106,8 @@ def panelapp():
                 if key:
                     out.setdefault(key, []).append(text)
         out.setdefault("_panels", []).append(f"{label} panel {pid} '{name}' v{ver}")
+        if f"panelapp_{pid}.json" in FETCHED:
+            record(f"{label} panel {pid}", "panelapp column", f"v{ver}", len(d["genes"]), f"{site}panels/{pid}/")
     return out
 
 

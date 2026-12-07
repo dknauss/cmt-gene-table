@@ -191,7 +191,12 @@ Red-rated genes were not screened unless another panel rates them Green or Amber
 | `key_pmid`, `key_doi` | PubMed | PubMed ID and DOI of the key source |
 | `more_pmids` | PubMed | Other papers used for the evidence note, such as later families, separated by `; `. The page links them after the key source |
 | `evidence_note` | Key source abstract | One plain sentence on how much evidence there is |
+| `families_reported` | Cited abstracts | The smallest number of unrelated families the cited abstracts show, or blank when no abstract states one. The largest single-paper count is used, and other papers' counts are added only when overlap is ruled out |
+| `families_overlap` | Cited abstracts | Whether the cited papers could report the same families: single paper, no sign of overlap, overlap possible, overlap stated, or distinct stated |
+| `families_note` | Cited abstracts | One or two plain sentences on how the count was reached |
 | `date_checked` | Build notes | When PanelApp, ClinGen, and the sources were checked |
+
+**Why count families.** Several papers, databases, and panels can all point back to the same family, and agreement among them then looks stronger than it is. So `families_reported` counts unrelated families, not papers, and it takes the cautious reading: the largest count in any one paper, plus another paper's count only when the abstracts or clearly separate populations rule out overlap. The counts come from the cited abstracts only, not the full texts, and `data/candidate-paper-counts.csv` gives each paper's count with the abstract phrase it comes from. They were drafted on December 7, 2026, and every count was rated against the abstracts the same day (`audits/2026-12-07/`). A count can be lower than the full literature, because it covers only the cited papers.
 
 The excluded file has `gene`, `hgnc_id`, `panelapp`, `category`, `reason`, `clingen_curations` (every ClinGen gene-disease validity curation the gene has, as "disease (classification, inheritance, panel, date)" separated by `; `, or "not curated"), and `date_checked`. `tools/fill-excluded-curations.py` fills `clingen_curations` from ClinGen's download, matching by HGNC ID.
 
@@ -216,6 +221,21 @@ python3 tools/build-exports.py    # dist/: Excel, CSV, JSON, Data Package and th
 ```
 
 A monthly GitHub Actions job is configured to run these steps and open a pull request when ClinGen, Mondo, GeneReviews or PanelApp data change. It first completed a run on November 3, 2026. The published table on cmt.blog is updated separately from `site/table-body.html`. Hand-checked values are not refreshed automatically. Re-check trial statuses by hand. Changes are reviewed by hand before merging.
+
+### Source Versions
+
+The sources update on their own schedules: ClinGen when a panel approves a curation, PanelApp with each panel version, and Monarch with each knowledge-graph release. Two builds a month apart can differ only because a source changed. So `data/source-versions.csv` records, for each automated source, the version the source reports and the date it was downloaded. The fetch scripts write a row only when they actually download the source, and Monarch's row only when every lookup came from that run, so a cached file never gets a new date, and a source that hasn't changed keeps its row as it was. The file ships with every release.
+
+Sources fetched before this file was added in December 2026 say "not recorded" where the version wasn't saved at the time. The PanelApp versions come from the `panelapp` values, and the November 23 dates come from that refresh's changelog entry. Hand-checked values (OMIM, PubMed, ClinicalTrials.gov, and the rest) aren't listed here, because each one carries its own access date in the data.
+
+| Column | Source | Description |
+|---|---|---|
+| `source` | Build | The source and, for PanelApp, the panel |
+| `used_for` | Build | The columns or files built from it |
+| `source_version` | The source | The version, release, or file date the source itself reports, or "not stated by source" |
+| `retrieved` | Build | Date (UTC) the build first downloaded this version. A later download of the same version leaves it unchanged, unless the source states no version |
+| `records` | Build | Rows, genes, or files used from that download |
+| `url` | Build | Where it was downloaded from |
 
 ### Publishing
 

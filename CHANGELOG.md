@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07 (Additional Genes: Family Counts, Draft)
+
+- Three new columns in `data/candidate-genes.csv` count unrelated families rather than papers, so that several reports of one family don't read as several confirmations. `families_reported` is the cautious count, blank when no cited abstract states one. `families_overlap` says whether the papers could share families, and `families_note` says how the count was reached. A new `data/candidate-paper-counts.csv` gives each of the 79 cited PubMed records' count with the abstract phrase it comes from.
+- 52 of 59 genes have a count, and 7 have none stated in their abstracts (CFAP276, DCTN1, DHX9, GNE, HK1, KARS1, NDRG1). Six could share families across papers or are stated to: CFAP276, CNTNAP1, DRP2, LRP12, NDRG1, and POLR3B. One cited POLR3B PMID (35395209) is the erratum to the other, not a second report.
+- Counts come from abstracts only. A self-audit rated every count (see `audits/2026-12-07/`). It changed TECPR2 from 3 to 5, HARS1 from 4 to 5, POLR3B from 6 to 8, and TRIM2 from blank to 1. It changed CNTNAP1 from 8 to 6, because overlap between its 2018 and earlier families isn't ruled out. DCTN1 and GNE stay blank: their counted families have Perry syndrome and GNE myopathy, not the neuropathy. Where an evidence note gives a family count that its abstract doesn't, as for DCTN1 and NDRG1, the count comes from the full text, so `families_reported` stays blank. The evidence notes are unchanged.
+
+## 2026-12-07 (Source Versions)
+
+- New `data/source-versions.csv` records, for each automated source, the version the source reports, the date the build downloaded it, and how many records it gave. The fetch scripts write a row only when they actually download a source, so a cached file never gets a new date. Monarch's row is written only when every lookup came from that run. ClinGen's download is generated on request, so its row gives the newest CMT panel classification date instead of a version. ClinGen's report pages give no version, so their row records a hash of what was read from them. A row changes only when its source does, so an unchanged month leaves the file as it was.
+- The file ships in `dist/`, in the Data Package as a fourth resource, and with each release, so Zenodo archives it.
+- Values not saved before today are marked "not recorded." The PanelApp versions (panel 846 v8.38, panel 3070 v3.7) come from the `panelapp` values, and the November 23 dates come from that refresh. No table rows changed.
+
 ## 2026-12-04 (Additional Genes: MT-TV and SURF1 Scope Confirmed)
 
 - MT-TV and SURF1 change from `scope unresolved` to `includes neuropathy`. Asked whether ClinGen's lumped mitochondrial disease curations cover the CMT forms, Shamima Rahman (UCL) answered a provisional yes on December 3, and Elizabeth McCormick, who coordinates the Mitochondrial Diseases panel, confirmed on December 4 that the panel sees the CMT phenotypes as part of the primary mitochondrial disease spectrum. That covers CMTMA1 (m.1661A>G, OMIM:500013) for MT-TV, Definitive, 2023-04-03, and CMT4K (OMIM:616684) for SURF1, Definitive, 2024-10-17, which the 2019 Leigh syndrome curation had excluded. Both genes stay on this list; the main table follows the CMT panel only.

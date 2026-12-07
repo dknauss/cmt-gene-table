@@ -1,0 +1,8 @@
+source,used_for,source_version,retrieved,records,url
+ClinGen curation report pages,included and excluded OMIM phenotypes per curation,not recorded,not recorded,,https://search.clinicalgenome.org/kb/gene-validity
+ClinGen gene-disease validity,"main table: curations, ratings, dates, report links",not recorded,not recorded,,https://search.clinicalgenome.org/kb/gene-validity/download
+GeneReviews,genereviews column,not recorded,not recorded,,https://ftp.ncbi.nlm.nih.gov/pub/GeneReviews/NBKid_shortname_genesymbol.txt
+Genomics England PanelApp panel 846,panelapp column,v8.38,2026-11-23,,https://panelapp.genomicsengland.co.uk/panels/846/
+HGNC,previous gene symbols for the page search,not recorded,not recorded,,https://rest.genenames.org/
+Mondo via Monarch Initiative,"subtype names, Mondo and OMIM IDs",not recorded,2026-11-23,,https://api-v3.monarchinitiative.org/v3/api
+PanelApp Australia panel 3070,panelapp column,v3.7,2026-11-23,,https://panelapp-aus.org/panels/3070/
