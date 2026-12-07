@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (Additional Genes: Family Counts, Second Rater)
+
+- OpenAI's Codex rated the same 25 table claims and 118 family judgements blind, as a second rater from another company. The two raters agreed on 17 of the 18 claims both could assess and on 111 of the 118 family judgements. Codex upheld every overlap category and the blank DCTN1 and GNE counts. Its ratings, the brief it worked from, and a script comparing the two raters are in `audits/2026-12-07/`.
+- KARS1 changes from blank to 1: the abstract names one patient with CMT who carries both damaging variants. CNTNAP1 changes back from 6 to 8: the 2018 paper's patients are stated as additional to those described before, so the first rating's change was a mistake. `data/candidate-paper-counts.csv` now gives KARS1's paper one family. POLR3B, TECPR2, and PNKP stay as they were; the audit README gives the reasons.
+- 53 of 59 genes now have a count.
+- Codex found five of the six plain-language details the first rater couldn't check (GeneReviews returned a CAPTCHA) in the ClinGen reports those notes also cite. Seven phenotype values still need checking against GeneReviews by a person.
+
 ## 2026-12-07 (Additional Genes: Family Counts, Draft)
 
 - Three new columns in `data/candidate-genes.csv` count unrelated families rather than papers, so that several reports of one family don't read as several confirmations. `families_reported` is the cautious count, blank when no cited abstract states one. `families_overlap` says whether the papers could share families, and `families_note` says how the count was reached. A new `data/candidate-paper-counts.csv` gives each of the 79 cited PubMed records' count with the abstract phrase it comes from.
