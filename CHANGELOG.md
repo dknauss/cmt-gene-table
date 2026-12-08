@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 (Trials: WHO ICTRP Added as a Second Source)
+
+- The trial columns came from ClinicalTrials.gov alone, which misses trials registered only in other countries' registries. The same gene and condition searches were run on December 7 in the WHO International Clinical Trials Registry Platform (ICTRP), which gathers records from ChiCTR, jRCT and UMIN, CRIS, CTRI, ANZCTR, the EU registers, ISRCTN, and others. Results were checked against ClinicalTrials.gov by secondary ID and by drug, sponsor, and date.
+- Seven trials with no ClinicalTrials.gov record were added, each linked to its own registry. PMP22 (CMT1A) gains six: ascorbic acid in CMT-TRIAAL (Italy) and CMT-TRAUK (UK), ascorbic acid in Kyoto and Chiba (Japan), and vitamin C and botulinum toxin in children at Westmead (Australia). SPTLC1 and SPTLC2 (HSN1) gain an L-serine trial at Concord (Australia). All are older studies; none is current.
+- Not added: an earlier Carlo Besta registration (EudraCT 2004-004501-24) that is probably superseded by CMT-TRIAAL's. The Korean EN001 record KCT0009212 is a twin of NCT06218134, a Samsung Medical Center study in CMT1E that the October search missed. It isn't added here, because CMT1E falls outside both PMP22 curations in this table.
+- The ICTRP found nothing for the 61 "none found" values. Their notes now say both searches were run and give both dates.
+- `tools/fetch-ictrp.py` repeats the ICTRP search and lists records with no NCT number for a hand check. The README explains what the ICTRP search covers and what it misses.
+
 ## 2026-12-07 (Additional Genes: Later Family Reports for the Other 42 Genes)
 
 - PubMed was searched for later reports on the 42 genes not yet searched, plus DRP2 again, under the same rule as the earlier searches. A hereditary axonal sensorimotor neuropathy or polyneuropathy counts as CMT when it is the main disease, not one feature of a syndrome, and a title that states the gene link counts.
