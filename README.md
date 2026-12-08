@@ -8,7 +8,7 @@ An open, downloadable table of the genes linked to Charcot-Marie-Tooth disease (
 - the conventional subtype names (CMT1A, CMT2N, CMTX1, HSAN1D…) that belong to that curation, kept apart from other names linked to the same gene;
 - the matching OMIM phenotype IDs;
 - links to the GeneReviews chapter(s) and PanelApp gene pages, with PanelApp ratings;
-- the neuropathy type, clinical trials found in ClinicalTrials.gov for that disease, and a one-sentence plain-language note, each traced to a cited source.
+- the neuropathy type, clinical trials found in ClinicalTrials.gov and the WHO ICTRP for that disease, and a one-sentence plain-language note, each traced to a cited source.
 
 It is maintained by Dan Knauss ([ORCID 0000-0001-7007-5807](https://orcid.org/0000-0001-7007-5807)) for [cmt.blog](https://cmt.blog). Releases are archived at [Zenodo](https://doi.org/10.5281/zenodo.23371750) and indexed by [OpenAIRE](https://explore.openaire.eu/search/dataset?datasetId=od______2659::1fd2a6686eb918f6fdca0646d8ee3f49).
 
@@ -57,7 +57,7 @@ A gene stays in the table once ClinGen's CMT expert panel has curated it, whatev
 | `genereviews` | NCBI GeneReviews report files | Chapter title and link for every GeneReviews chapter NCBI maps to the gene, separated by `; `. Starts `[overview only]` when every chapter is an overview |
 | `panelapp` | PanelApp APIs | Rating (Green/Amber/Red), panel, version and gene-page link on Genomics England panel 846 and PanelApp Australia panel 3070 |
 | `phenotype` | Hand-checked | One or more of axonal, demyelinating, intermediate, motor-predominant, sensory-predominant |
-| `therapy_programs` | Hand-checked | Trials of drugs, biologics or gene therapies for the disease in this row, found by the ClinicalTrials.gov searches in the source URL, with phase, status and link. "None found" means none found by that search, not that no research exists. A registered trial is not a promising or available treatment |
+| `therapy_programs` | Hand-checked | Trials of drugs, biologics or gene therapies for the disease in this row, found by the ClinicalTrials.gov and WHO ICTRP searches described below, with phase, status, and a link to the trial's own registry. "None found" means none found by those searches, not that no research exists. A registered trial is not a promising or available treatment |
 | `other_condition_trials` | Hand-checked | Trials that target the gene but in a different condition, such as LTX-002 for SPTLC1 in ALS |
 | `plain_note` | Hand-checked | One sentence in plain language, written for this table |
 
@@ -104,11 +104,13 @@ Where sources disagree, the value used and the disagreement are both recorded in
 - **GJB1:** the overview marks it axonal, demyelinating and intermediate. The GeneReviews GJB1 chapter classes it as intermediate, and that is used.
 - **MED25:** listed as axonal from Montecchiani et al 2016, but ClinGen rates the gene's link to CMT as Disputed.
 
-**Therapy programs** come from the [ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api). Every gene was searched by symbol, and CMT, HMSN, HSAN, HSN, dHMN, HNPP, familial dysautonomia, giant axonal neuropathy, SORD, SMARD and related conditions were searched as well. A trial is listed when:
+**Therapy programs** come from the [ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api), searched on 2026-10-13, and the WHO [International Clinical Trials Registry Platform](https://trialsearch.who.int/) (ICTRP), searched on 2026-12-07. Every gene was searched by symbol, and CMT, HMSN, HSAN, HSN, dHMN, HNPP, familial dysautonomia, giant axonal neuropathy, SORD, SMARD and related conditions were searched as well. A trial is listed when:
 - it tests a drug, biologic or gene therapy;
 - it enrols by gene, or by a subtype tied to one gene (CMT1A for PMP22, for example).
 
 Rehabilitation, device, biomarker and natural-history studies are left out. So are trials that enrol by broad CMT type, such as ACE-083 (CMT1 and CMTX) and NMD670 (CMT1 and CMT2). Status is as of the access date. "none found as of 2026-10-13" means the searches found nothing; it does not mean no research exists. Company and foundation pipeline pages have not been reviewed yet, so preclinical programs are not listed.
+
+The ICTRP gathers records from national registries that ClinicalTrials.gov doesn't cover, including China (ChiCTR), Japan (jRCT and UMIN), Korea (CRIS), India (CTRI), Australia and New Zealand (ANZCTR), the EU registers, and ISRCTN. Its results were checked against ClinicalTrials.gov by secondary ID and by drug, sponsor, and date, so each trial is listed once, linked to its own registry. The ICTRP searches titles, conditions, interventions, sponsors, and IDs, but not summaries or eligibility criteria, so a gene named only in eligibility criteria may be missed there. `tools/fetch-ictrp.py` repeats the search.
 
 **Plain notes** are written for this table from the sources cited for them, usually the ClinGen report plus GeneReviews. No source text is copied, and the notes do not give clinical advice.
 
@@ -212,6 +214,7 @@ python3 tools/fetch-monarch.py    # cache Monarch/Mondo lookups in cache/
 python3 tools/build-subtypes.py   # derive subtype names (writes subtype-names.csv and subtype-terms.csv)
 python3 tools/fetch-clingen-phenotypes.py  # included/excluded OMIM phenotypes per curation (add --refresh)
 python3 tools/fetch-links.py      # GeneReviews and PanelApp links (add --refresh to bypass cache/)
+python3 tools/fetch-ictrp.py > ictrp-check.csv  # WHO ICTRP records with no NCT number, to check by hand
 python3 tools/merge.py            # write data/cmt-genes.csv, adding data/hand-checked-sources.csv
 python3 tools/fetch-aliases.py    # previous HGNC symbols for the page search
 python3 tools/fill-excluded-curations.py  # ClinGen curations for the excluded genes (add --refresh, or --check)
@@ -255,6 +258,7 @@ The workflow creates the GitHub release with the four files attached, and Zenodo
 - **GeneReviews®**: © 1993–2026 University of Washington, Seattle. GeneReviews permits noncommercial research reproduction only, with credit and a link. This table links to chapters and records their titles. It does not copy chapter text. Neuropathy types and other facts drawn from GeneReviews are cited per row in `data/hand-checked-sources.csv`. See the [GeneReviews Copyright Notice and Usage Disclaimer](https://www.ncbi.nlm.nih.gov/books/n/gene/GRcopyright_permiss/).
 - **PanelApp** ([Genomics England](https://panelapp.genomicsengland.co.uk/) and [PanelApp Australia](https://panelapp-aus.org/)): the table records a link, the panel version and each gene's public traffic-light rating. It does not copy evidence text or reviews. Check each site's terms before reuse. Genomics England's terms restrict commercial and diagnostic use, and this table must not be used for diagnosis.
 - **ClinicalTrials.gov**: US National Library of Medicine; public data.
+- **WHO ICTRP**: World Health Organization; trial records are cited by registry ID and linked to the registry that holds them.
 - **PubMed** abstracts are cited by link only.
 
 The data in `data/` is released under [CC BY 4.0](LICENSE-DATA). Credit "Open CMT Gene Table (cmt.blog), using ClinGen (CC0) and Mondo (CC BY 4.0)". The scripts in `tools/` are under the [MIT License](LICENSE).
