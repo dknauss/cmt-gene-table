@@ -15,7 +15,8 @@ It also writes site/candidate-table-body.html from data/candidate-genes.csv,
 for the separate list of genes reported with CMT-spectrum disease that ClinGen
 has not curated for it. Its ClinGen cell gives the clingen_scope label and,
 for a curated gene, the curation details; later papers in more_pmids are
-linked after the key source.
+linked after the key source. Its Families cell gives families_reported
+(or "Not stated") and the families_overlap category.
 """
 import csv, html, os
 
@@ -74,6 +75,10 @@ for r in cand:
     if r["clingen_scope"] != "not curated":
         detail = "<br><em>" + html.escape(r["clingen_status"].split(": ", 1)[1]) + "</em>"
     src = f"<a href=\"https://pubmed.ncbi.nlm.nih.gov/{r['key_pmid']}/\">{html.escape(r['key_source'])}</a>"
+    # Unrelated families: the count, or "Not stated", then the overlap category.
+    fam = html.escape(r["families_reported"]) if r["families_reported"] else "Not stated"
+    if r["families_overlap"]:
+        fam += "<br><em>" + html.escape(r["families_overlap"][0].upper() + r["families_overlap"][1:]) + "</em>"
     more = [p.strip() for p in r["more_pmids"].split(";") if p.strip()]
     if more:
         src += "; also " + ", ".join(f"<a href=\"https://pubmed.ncbi.nlm.nih.gov/{p}/\">PMID {p}</a>" for p in more)
@@ -82,6 +87,7 @@ for r in cand:
         f"<td><strong>{html.escape(r['gene'])}</strong></td>"
         f"<td>{html.escape(r['reported_disease'])}</td>"
         f"<td>{INH.get(r['inheritance'], html.escape(r['inheritance']))}</td>"
+        f"<td>{fam}</td>"
         f"<td><a href=\"https://search.clinicalgenome.org/kb/genes/{r['hgnc_id']}\">{status}</a>{detail}</td>"
         f"<td>{html.escape(r['evidence_note'])}<br><em>{src}</em></td>"
         "</tr>"
