@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (Additional Genes: Later Family Reports for the Other 42 Genes)
+
+- PubMed was searched for later reports on the 42 genes not yet searched, plus DRP2 again, under the same rule as the earlier searches. A hereditary axonal sensorimotor neuropathy or polyneuropathy counts as CMT when it is the main disease, not one feature of a syndrome, and a title that states the gene link counts.
+- Changes: CNTNAP1 8 to 13, COX6A1 2 to 3, DCTN1 blank to 6, DNMT1 4 to 15, DRP2 8 to 9, HARS1 5 to 6, HK1 blank to 4, LMNA 3 to 25, MPV17 2 to 7, NDRG1 blank to 10, PDXK 2 to 4, PIGG 6 to 7, POLR3A 8 to 9, POLR3B 8 to 10, PRDM12 11 to 12, PRPS1 2 to 8, RCC1 12 to 18, SCN9A 2 to 7, SLC12A6 3 to 13, SLC5A6 3 to 7, TECPR2 5 to 21, and TFG 4 to 12. The new PMIDs are cited in `more_pmids` and have rows in `data/candidate-paper-counts.csv`.
+- Searched and unchanged: ARHGAP19, CFAP276, COX18, DARS2, DHX9, GBF1, GNE, JAG1, KIF1A, LRP12, MT-TV, MYO9B, PCK2, PNKP, RTN2, SARS1, SPG11, SPTAN1, SURF1, and VWA1. Each `families_note` records the search.
+- All 59 genes have now been searched. 56 have a count; CFAP276, DHX9, and GNE stay blank. Seven genes stand at one family, 17 at two or fewer, and 16 at ten or more. Neither rater has checked these additions.
+
 ## 2026-12-07 (Additional Genes: Later Family Reports for the Other Single-Family Genes)
 
 - PubMed was searched (gene symbol in title or abstract, with neuropathy terms) for the 12 genes still counted at one family. A later report counts only if its abstract labels the patients with the row's disease or plainly as CMT or distal hereditary motor neuropathy (including distal SMA), and states the link without hedging. Reports labelled ALS, motor neuron disease, proximal SMA, myopathy, encephalopathy, or deafness alone aren't counted, and neither is a count one abstract gives for another paper's families.
