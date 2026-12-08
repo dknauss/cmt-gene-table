@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 (Trials: EN001 in CMT1E)
+
+- NCT06218134, a three-patient Samsung Medical Center study of ENCell's EN001 in CMT1E, completed in October 2024, is now listed in `other_condition_trials` on the PMP22 CMT1A row, next to ENCell's two CMT1A trials. CMT1E comes from PMP22 point mutations and falls under neither PMP22 curation, so it isn't counted as a CMT1A trial. No results are posted, and PubMed has no paper on it.
+- The note on NCT05333406, ENCell's CMT1A phase 1 trial, now cites its published results (Kim et al., Orphanet J Rare Dis 2026, PMID 43099608).
+
 ## 2026-12-07 (Trials: WHO ICTRP Added as a Second Source)
 
 - The trial columns came from ClinicalTrials.gov alone, which misses trials registered only in other countries' registries. The same gene and condition searches were run on December 7 in the WHO International Clinical Trials Registry Platform (ICTRP), which gathers records from ChiCTR, jRCT and UMIN, CRIS, CTRI, ANZCTR, the EU registers, ISRCTN, and others. Results were checked against ClinicalTrials.gov by secondary ID and by drug, sponsor, and date.
