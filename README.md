@@ -146,9 +146,9 @@ The main table lists the gene-disease pairs ClinGen’s CMT expert panel has cur
 
 <a id="candidate-genes-not-yet-curated"></a>
 
-[`data/candidate-genes.csv`](data/candidate-genes.csv) is a second, separate list: 59 genes reported with CMT or a related inherited neuropathy that are absent from the main table, which is drawn from ClinGen's CMT expert panel. The main table is unchanged, and the two lists never share a gene.
+[`data/candidate-genes.csv`](data/candidate-genes.csv) is a second, separate list: 58 genes reported with CMT or a related inherited neuropathy that are absent from the main table, which is drawn from ClinGen's CMT expert panel. The main table is unchanged, and the two lists never share a gene.
 
-Evidence for these genes ranges from established disease associations to preliminary reports. Some have relevant ClinGen curations from other expert panels, including broader disorders that encompass the neuropathy; `clingen_scope` and `clingen_status` identify them. Absence from the main table is not an evidence rating. The evidence notes describe the listed publications, not the complete evidence for each gene. The screen used three specified PanelApp panels, with AKAP6 added separately, so this is not a complete list of inherited-neuropathy genes.
+Evidence for these genes ranges from established disease associations to preliminary reports. Some have relevant ClinGen curations from other expert panels, including broader disorders that encompass the neuropathy; `clingen_scope` and `clingen_status` identify them. Absence from the main table is not an evidence rating. The evidence notes describe the listed publications, not the complete evidence for each gene. The screen used three specified PanelApp panels, so this is not a complete list of inherited-neuropathy genes.
 
 The ClinGen status concerns gene-disease validity only. Other ClinGen frameworks, such as dosage sensitivity, are mentioned where relevant (SPTAN1), but they are not validity ratings. The file and some column names still say "candidate," from the list's first version.
 
@@ -170,17 +170,17 @@ Before November 20, 2026, a gene was left out when another panel's curation name
 
 ### How the List Was Built
 
-1. **Screen.** Every gene rated Green or Amber on any of three PanelApp panels and not in the main table: Genomics England panel 85 "Hereditary neuropathy" (v1.513), Genomics England panel 846 "Hereditary neuropathy or pain disorder" (v8.38), and PanelApp Australia panel 3070 "Hereditary Neuropathy" (v3.5). That is 255 genes. AKAP6 was added by hand from a 2026 paper; it is on none of these three panels. Other PanelApp panels were not searched.
+1. **Screen.** Every gene rated Green or Amber on any of three PanelApp panels and not in the main table: Genomics England panel 85 "Hereditary neuropathy" (v1.513), Genomics England panel 846 "Hereditary neuropathy or pain disorder" (v8.38), and PanelApp Australia panel 3070 "Hereditary Neuropathy" (v3.5). That is 255 genes. Other PanelApp panels were not searched.
 2. **Decide.** Each gene's reported diseases were read from PanelApp, Mondo (through the Monarch API), and ClinGen. For each candidate, the key paper's PubMed abstract was read. Evidence notes come from those abstracts and say only what they report.
 3. **Check ClinGen.** ClinGen's gene-validity download of November 17, 2026, plus each candidate's ClinGen gene page for the OMIM phenotypes included or excluded.
-4. **Fact-check.** On November 20, 2026, every row was checked against ClinGen's current curations and the primary papers. That check corrected the ClinGen scope notes, the POLR3B citation, and several evidence notes, and added later papers to `more_pmids`. The screen itself was rebuilt the same day from the three panel versions through PanelApp's APIs: 322 genes are Green or Amber on at least one panel, 255 of them are not in the main table, and those 255, plus AKAP6, are exactly the 256 genes in the two files, with matching ratings.
+4. **Fact-check.** On November 20, 2026, every row was checked against ClinGen's current curations and the primary papers. That check corrected the ClinGen scope notes, the POLR3B citation, and several evidence notes, and added later papers to `more_pmids`. The screen itself was rebuilt the same day from the three panel versions through PanelApp's APIs: 322 genes are Green or Amber on at least one panel, 255 of them are not in the main table, and those 255 are exactly the genes in the two files, with matching ratings.
 
-Of the 256 genes screened, 59 are listed and 197 are left out. Every gene left out is in [`data/candidate-genes-excluded.csv`](data/candidate-genes-excluded.csv) with a reason, so the decisions can be checked. The `category` column there is one of:
+Of the 255 genes screened, 58 are listed and 197 are left out. Every gene left out is in [`data/candidate-genes-excluded.csv`](data/candidate-genes-excluded.csv) with a reason, so the decisions can be checked. The `category` column there is one of:
 - `mnd` (8): a motor neuron disease named as spinal muscular atrophy or ALS, not as dHMN (BICD2 and CHCHD10, for example).
 - `other` (187): a syndrome or another main disease, in which neuropathy is one feature.
 - `unconfirmed` (2): no CMT-spectrum report was found in the sources read (ARPC3 and PRPH).
 
-Red-rated genes were not screened unless another panel rates them Green or Amber, and genes on none of the three panels were not screened, apart from AKAP6. The list is therefore not complete.
+Red-rated genes were not screened unless another panel rates them Green or Amber, and genes on none of the three panels were not screened. The list is therefore not complete.
 
 ### Candidate Columns
 

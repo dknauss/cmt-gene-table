@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 (Additional Genes: AKAP6 Removed)
+
+- AKAP6 is removed from `data/candidate-genes.csv` and `data/candidate-paper-counts.csv`. It was added without meeting the screen: none of the three neuropathy panels rates it Green or Amber. The list now has 58 genes. The December 7 audit covered all 59 genes listed at the time.
+
 ## 2026-12-07 (Trials: EN001 in CMT1E)
 
 - NCT06218134, a three-patient Samsung Medical Center study of ENCell's EN001 in CMT1E, completed in October 2024, is now listed in `other_condition_trials` on the PMP22 CMT1A row, next to ENCell's two CMT1A trials. CMT1E comes from PMP22 point mutations and falls under neither PMP22 curation, so it isn't counted as a CMT1A trial. No results are posted, and PubMed has no paper on it.
