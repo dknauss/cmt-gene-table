@@ -263,6 +263,10 @@ The workflow creates the GitHub release with the four files attached, and Zenodo
 
 The data in `data/` is released under [CC BY 4.0](LICENSE-DATA). Credit "Open CMT Gene Table (cmt.blog), using ClinGen (CC0) and Mondo (CC BY 4.0)". The scripts in `tools/` are under the [MIT License](LICENSE).
 
+## AI use
+
+I built this table with AI, mainly Anthropic’s Claude models, which are credited in the commit history. Claude drafted the hand-checked values (neuropathy type, trial listings, and plain-language notes), the list of additional genes, and its family counts, including the PubMed searches behind them, and wrote nearly all the code. GitHub’s Copilot fixed one fetch script. ClinGen’s genes, diseases, and ratings are copied by script, and subtype names are converted from Mondo by script. On December 7, 2026, Claude Sonnet, in a separate session, checked a random sample of 25 hand-checked values and all 59 family counts, and OpenAI’s Codex then checked the same work blind. Neither rater has checked changes made after that audit, including the family counts added afterwards. I review changes before they’re published and decide disputed counts.
+
 ## Corrections
 
 Open an issue or [contact cmt.blog](https://cmt.blog/contact/). Corrections are logged with dates in [CHANGELOG.md](CHANGELOG.md).
