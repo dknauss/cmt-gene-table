@@ -379,6 +379,11 @@ def main():
     both |= {r["hgnc_id"] for r in cand["rows"]} & {r["hgnc_id"] for r in cand["excluded"]}
     if both:
         sys.exit("Genes in more than one list (main, candidate, excluded): " + ", ".join(sorted(both)))
+    # The Rule, condition 1: Green or Amber on at least one of the three neuropathy panels.
+    rated = re.compile(r"(?:panel 85|panel 846|panel 3070) v[\d.]+: (?:Green|Amber)\b")
+    unrated = sorted(r["gene"] for r in cand["rows"] if not rated.search(r["panelapp"]))
+    if unrated:
+        sys.exit("Additional genes with no Green or Amber neuropathy-panel rating: " + ", ".join(unrated))
 
     shutil.rmtree(DIST, ignore_errors=True)
     os.makedirs(DIST)
