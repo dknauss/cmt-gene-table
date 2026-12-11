@@ -140,6 +140,8 @@ The table follows ClinGen's Charcot-Marie-Tooth Disease Gene Curation Expert Pan
 
 It leaves out genes the panel has not curated yet. Many of them, such as NDRG1, LMNA, and DHTKD1, are in the separate list of additional genes below. Do not read a gene's absence from the main table as a finding.
 
+The main table lists the gene-disease pairs ClinGen’s CMT expert panel has curated, one row each. ClinGen’s ratings show how strong the evidence is that a gene causes a disease. They don’t settle whether that disease should be called CMT. SORD is the clearest case: ClinGen rates it Definitive for Charcot-Marie-Tooth disease, and [I have argued](https://cmt.blog/2023/02/28/the-first-treatable-cmt-disease-is-not-cmt-or-a-disease/) that it may be better understood as a metabolic disease that damages the nerves.
+
 ## Additional Neuropathy Genes Outside the Main Table
 
 <a id="candidate-genes-not-yet-curated"></a>
