@@ -32,6 +32,8 @@ You can also [open the CSV in Datasette Lite](https://lite.datasette.io/?csv=htt
 
 ## The Data
 
+[![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC_BY_4.0-lightgrey.svg)](LICENSE-DATA)
+
 [`data/cmt-genes.csv`](data/cmt-genes.csv) is the table. It has one row per ClinGen curation: 72 rows covering 70 genes, including 2 rated Disputed (KIF1B and MED25). NEFL and PMP22 each have two curations, because ClinGen rates each gene separately for each disease and inheritance pattern.
 
 A gene stays in the table once ClinGen's CMT expert panel has curated it, whatever the verdict. Disputed and Refuted links are shown as such, sort last when the web page is sorted by rating, and are not established CMT genes. A gene the CMT panel hasn't curated goes on the additional-genes list instead (see "Additional Neuropathy Genes Outside the Main Table" below), whatever other panels have rated.
@@ -206,6 +208,8 @@ The additional list is checked by hand, not rebuilt by the monthly job. Instead,
 
 ## Rebuilding
 
+[![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+
 The data tools need only Python 3 and its standard library. `tools/build-exports.py` also needs `openpyxl` for the Excel file.
 
 ```bash
@@ -251,6 +255,8 @@ git tag v2026.11 && git push origin v2026.11
 The workflow creates the GitHub release with the four files attached, and Zenodo archives the release with a DOI.
 
 ## Sources and Licences
+
+[![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC_BY_4.0-lightgrey.svg)](LICENSE-DATA) [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
 - **ClinGen** gene-disease validity curations: public domain (CC0). Data from [search.clinicalgenome.org](https://search.clinicalgenome.org/kb/gene-validity).
 - **Mondo** disease ontology (Mondo Disease Ontology), CC BY 4.0, retrieved through the [Monarch Initiative API](https://api-v3.monarchinitiative.org/) (CC BY 4.0). Cite: Vasilevsky NA et al., "Mondo: integrating disease terminology across communities," *Genetics* 232, no. 4 (2026): iyaf215, [doi:10.1093/genetics/iyaf215](https://doi.org/10.1093/genetics/iyaf215). (The 2022 medRxiv preprint, [doi:10.1101/2022.04.13.22273750](https://doi.org/10.1101/2022.04.13.22273750), is superseded.) Mondo is a name, not an acronym: it comes from the Latin *mundus*, "world." Only its IDs are written in capitals, with the prefix `MONDO:`, as in `MONDO:0007309`; column names such as `mondo_id` stay lower case.
