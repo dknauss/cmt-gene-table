@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12 (Wording: Individually Sourced Values)
+
+- The columns and values formerly called “hand-checked” are now called “individually sourced”: each value has its own row with a source URL, access date, and note. Only a random sample of 25 values was audited (December 7), so the new name makes no claim that every value was checked.
+- Renamed `data/hand-checked-sources.csv` to `data/value-sources.csv`. The contents are unchanged except for a few notes reworded. `tools/merge.py`, `tools/fetch-ictrp.py`, `tools/manifest.py`, `tools/build-exports.py`, the README, the citation files, and the audits now use the new name.
+- Reworded earlier entries and the comments in the tools and the monthly job to say who or what does each step, in place of the vaguer older phrases.
+- Releases before this one use the old file name.
+
 ## 2026-12-12 (Additional Genes: Second Rating of the Family Counts)
 
 - Two raters checked the 22 family counts changed on December 7, Claude Sonnet and then OpenAI's Codex blind. They split on when a later report's families may be added. The README now writes the rule out: a later report's families are added when its abstract calls them new or additional, calls their variant novel, or names a population no earlier counted abstract names, with no shared authors. `audits/2026-12-08/two-rater-record.md` gives both raters' values and how each dispute was settled (#32).
@@ -21,7 +28,7 @@
 - Seven trials with no ClinicalTrials.gov record were added, each linked to its own registry. PMP22 (CMT1A) gains six: ascorbic acid in CMT-TRIAAL (Italy) and CMT-TRAUK (UK), ascorbic acid in Kyoto and Chiba (Japan), and vitamin C and botulinum toxin in children at Westmead (Australia). SPTLC1 and SPTLC2 (HSN1) gain an L-serine trial at Concord (Australia). All are older studies; none is current.
 - Not added: an earlier Carlo Besta registration (EudraCT 2004-004501-24) that is probably superseded by CMT-TRIAAL's. The Korean EN001 record KCT0009212 is a twin of NCT06218134, a Samsung Medical Center study in CMT1E that the October search missed. It isn't added here, because CMT1E falls outside both PMP22 curations in this table.
 - The ICTRP found nothing for the 61 "none found" values. Their notes now say both searches were run and give both dates.
-- `tools/fetch-ictrp.py` repeats the ICTRP search and lists records with no NCT number for a hand check. The README explains what the ICTRP search covers and what it misses.
+- `tools/fetch-ictrp.py` repeats the ICTRP search and lists records with no NCT number, to be compared one at a time with ClinicalTrials.gov. The README explains what the ICTRP search covers and what it misses.
 
 ## 2026-12-07 (Additional Genes: Later Family Reports for the Other 42 Genes)
 
@@ -91,7 +98,7 @@
 ## 2026-11-20 (Additional Genes: Monthly ClinGen Check)
 
 - New `tools/check-candidate-drift.py` compares the listed and excluded genes with ClinGen's current download. It reports a gene that ClinGen's CMT panel now curates, a listed gene whose curations differ from its `clingen_status`, and an excluded gene whose `clingen_curations` is out of date. It changes no files.
-- The monthly refresh runs it and opens an issue, or comments on the open one, when anything changed. The list itself is still edited by hand.
+- The monthly refresh runs it and opens an issue, or comments on the open one, when anything changed. The list itself is still edited directly.
 
 ## 2026-11-20 (Additional Genes: Secondary Fact-Check Notes)
 
@@ -115,7 +122,7 @@
 ## 2026-11-17 (Candidate Genes Not Yet Curated)
 
 - New, separate list: `data/candidate-genes.csv`, 56 genes reported to cause CMT or a related inherited neuropathy (CMT, HMSN, dHMN, HSN or HSAN, and similar) that ClinGen has not curated for that disease. 28 have no ClinGen curation at all; 28 are curated only for another disease. The main table is unchanged: still 72 curations covering 70 genes, and no gene is in both lists.
-- How it was built: all 255 genes rated Green or Amber on Genomics England PanelApp panel 85 (v1.513), panel 846 (v8.38), or PanelApp Australia panel 3070 (v3.5) and not in the main table were checked against their reported diseases (PanelApp, Mondo, ClinGen) and against ClinGen's gene-validity download of 2026-11-17 and gene pages. AKAP6 was added by hand from Moghadam et al. 2026 (PMID 42993336). Each candidate cites a key paper whose PubMed abstract was read.
+- How it was built: all 255 genes rated Green or Amber on Genomics England PanelApp panel 85 (v1.513), panel 846 (v8.38), or PanelApp Australia panel 3070 (v3.5) and not in the main table were checked against their reported diseases (PanelApp, Mondo, ClinGen) and against ClinGen's gene-validity download of 2026-11-17 and gene pages. AKAP6 was added individually, from Moghadam et al. 2026 (PMID 42993336). Each candidate cites a key paper whose PubMed abstract was read.
 - `data/candidate-genes-excluded.csv` lists the 200 screened genes left out, each with a category and a reason: 187 syndromes or other main diseases, 8 motor neuron diseases named as SMA or ALS, 3 already covered by another ClinGen panel's curation (AIFM1, PRPS1, and SPG11), and 2 with no CMT report found in the sources read (ARPC3 and PRPH).
 - README: new section explaining the rule, the screen, and the columns. The Scope and Gaps note now points to the candidate list.
 - Downloads and site: the Excel file has a Candidates sheet; `candidate-genes.csv`, `candidate-genes.json`, and `candidate-genes-excluded.csv` are published on the site and attached to releases; the Data Package describes both new files; the web page shows the list below the main table. `tools/build-page-table.py` also writes `site/candidate-table-body.html` for cmt.blog. `tools/build-exports.py` stops the build if a gene is in more than one list.
@@ -139,7 +146,7 @@
 Prompted by an independent review of the table.
 - Subtype names are now attached to the ClinGen curation they belong to (`curation_subtype_names`), using the OMIM phenotypes each curation includes. Other names for the gene go in `other_gene_names`; names from correlated associations only go in `unverified_names`. New columns: `curation_names_basis`, `clingen_included_omim`, `clingen_excluded_omim`, `other_condition_trials`. `historical_subtype_names` is unchanged and still gene-wide.
 - Corrected rows on the page: PMP22 (CMT1A and HNPP no longer share names), NEFL (CMT1F with the dominant curation, CMT2E with the recessive one), SCN11A (HSAN2D removed; it belongs to SCN9A), NTRK1 (HSAN5 removed), MFN2 (HMSN6A and CMT5 moved out of the main names), GDAP1 (CMT2H removed: correlated only), and others where the names changed.
-- Trials: the 13 CMT1A trials now appear only on the PMP22 CMT1A row; HNPP has none found. LTX-002 for SPTLC1 in ALS moved to `other_condition_trials`. `hand-checked-sources.csv` has a new `mondo_id` column for values that belong to one curation.
+- Trials: the 13 CMT1A trials now appear only on the PMP22 CMT1A row; HNPP has none found. LTX-002 for SPTLC1 in ALS moved to `other_condition_trials`. `value-sources.csv` has a new `mondo_id` column for values that belong to one curation.
 - The monthly workflow is configured but has not completed a run yet. PanelApp notes now give the signed-off version.
 
 ## 2026-10-13 (Mondo Spelled as a Name)
@@ -151,10 +158,10 @@ Prompted by an independent review of the table.
 - SH3TC2, PRX, GJB1 and MED25 phenotype values: reviewed and kept. Where sources disagree, the note now says "Sources disagree" and names both sources, and the README lists all four cases.
 - README cites the peer-reviewed Mondo paper (*Genetics*, 2026).
 
-## 2026-10-13 (Links and Hand-Checked Columns)
+## 2026-10-13 (Links and Individually Sourced Columns)
 
 - Added `genereviews` and `panelapp`, built by the new `tools/fetch-links.py` from NCBI's GeneReviews report files and the PanelApp APIs: Genomics England panel 846 v8.38 and PanelApp Australia panel 3070 v3.1. 50 genes have a GeneReviews chapter (30 overview-only) and 20 have none. All 70 genes are on both panels. The monthly workflow now rebuilds these columns.
-- Filled `phenotype` for 69 genes, `therapy_programs` for 70 (10 with registered trials, 60 "none found as of 2026-10-13") and `plain_note` for 70. Every value is cited in the new `data/hand-checked-sources.csv`.
+- Filled `phenotype` for 69 genes, `therapy_programs` for 70 (10 with registered trials, 60 "none found as of 2026-10-13") and `plain_note` for 70. Every value is cited in the new `data/value-sources.csv`.
 - SEPTIN9's phenotype is left blank. SH3TC2 and PRX are flagged for review, because GeneReviews' overview table disagrees with another source.
 
 ## 2026-10-13

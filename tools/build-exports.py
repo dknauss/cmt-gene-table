@@ -167,7 +167,7 @@ def build_xlsx(rows, fields, guide, ver, path, cand=None):
         ["Rows", f"{len(rows)} ClinGen curations covering {len({r['gene'] for r in rows})} genes{weak_note(rows)}. A gene stays in the table once ClinGen's CMT expert panel has curated it, whatever the verdict; Disputed and Refuted links are shown as such and sort last when sorted by rating."],
         ["Candidates sheet", f"{len(cand['rows'])} genes reported with CMT-spectrum disease that are outside the main table, with any ClinGen curations by other panels. A separate list; see the README" if cand else ""],
         ["Explained and footnoted at", BLOG],
-        ["Source code, history and every hand-checked source", REPO],
+        ["Source code, history and the source of every individually sourced value", REPO],
         ["Licence", "Data: CC BY 4.0. Credit: " + CREDIT],
         ["Not medical advice", "A registered trial is not a promising or available treatment. Talk to a clinician or genetic counsellor about any result."],
     ]:
@@ -250,7 +250,7 @@ def jsonld(rows, ver):
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": TITLE,
-        "description": "Genes linked to Charcot-Marie-Tooth disease (CMT) and related inherited neuropathies, one row per ClinGen gene-disease curation, with the subtype names that go with each rating, inheritance, GeneReviews and PanelApp links, registered drug trials and a plain-language note. Every hand-checked value carries a source URL.",
+        "description": "Genes linked to Charcot-Marie-Tooth disease (CMT) and related inherited neuropathies, one row per ClinGen gene-disease curation, with the subtype names that go with each rating, inheritance, GeneReviews and PanelApp links, registered drug trials and a plain-language note. Every individually sourced value carries a source URL.",
         "url": PAGES,
         "sameAs": [BLOG, REPO],
         "identifier": "https://doi.org/10.5281/zenodo.23371750",

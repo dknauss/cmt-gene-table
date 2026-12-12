@@ -10,15 +10,15 @@
 - other_gene_names are causal subtype names for the gene that this curation
   does not cover. unverified_names come only from Monarch correlated (not
   causal) associations; they are kept for review, not presented as subtypes.
-  rejected_names were checked by hand and found not to belong to the gene
+  rejected_names were reviewed one at a time and found not to belong to the gene
   (data/name-reviews.csv, each with a source URL).
 - historical_subtype_names, subtype_mondo_ids and omim_phenotype_ids are the
   gene-wide lists from data/subtype-names.csv, kept for compatibility.
 - genereviews and panelapp come from data/links.csv (tools/fetch-links.py).
 - phenotype, therapy_programs, other_condition_trials and plain_note come
-  from data/hand-checked-sources.csv, where every value carries its source
+  from data/value-sources.csv, where every value carries its source
   URL. A row with a mondo_id applies only to that curation; a blank mondo_id
-  applies to every curation of the gene. A column with no hand-checked row is
+  applies to every curation of the gene. A column with no individually sourced row is
   left blank.
 """
 import csv
@@ -67,11 +67,11 @@ for t in read("subtype-terms.csv"):
     terms.setdefault(t["gene"], []).append(t)
 
 hand = {}
-for h in read("hand-checked-sources.csv"):
+for h in read("value-sources.csv"):
     if h["column"] not in HAND:
-        raise SystemExit(f"hand-checked-sources.csv: unknown column {h['column']!r}")
+        raise SystemExit(f"value-sources.csv: unknown column {h['column']!r}")
     if not h["source_url"].startswith("http"):
-        raise SystemExit(f"hand-checked-sources.csv: {h['gene']} {h['column']} has no source URL")
+        raise SystemExit(f"value-sources.csv: {h['gene']} {h['column']} has no source URL")
     vals = hand.setdefault((h["gene"], h.get("mondo_id", ""), h["column"]), [])
     if h["value"] not in vals:
         vals.append(h["value"])

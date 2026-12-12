@@ -16,4 +16,4 @@ The December 7 audit couldn't assess seven genes' phenotype values (eight values
 | SPTLC1 | axonal | NBK1390: "an axonal form of hereditary motor and sensory neuropathy"; Table 4: Ax | Matches |
 | SPTLC1 | sensory-predominant | NBK1390: "prominent early sensory loss"; Table 3: HSAN1A | Matches |
 
-All eight match, and the table numbers are unchanged. The notes on these rows in `data/hand-checked-sources.csv` record the recheck. The GeneReviews details in five plain-language notes (HSPB1, RAB7A, SCN11A, EGR2, and ITPR3) were confirmed by the second rater on December 7 through the ClinGen reports those notes also cite, so they weren't rechecked here.
+All eight match, and the table numbers are unchanged. The notes on these rows in `data/value-sources.csv` record the recheck. The GeneReviews details in five plain-language notes (HSPB1, RAB7A, SCN11A, EGR2, and ITPR3) were confirmed by the second rater on December 7 through the ClinGen reports those notes also cite, so they weren't rechecked here.

@@ -2,7 +2,7 @@
 """Report ClinGen changes that affect the additional-genes list.
 
 The list (data/candidate-genes.csv) and the screened genes left out of it
-(data/candidate-genes-excluded.csv) are checked by hand, so the monthly job
+(data/candidate-genes-excluded.csv) are edited directly, so the monthly job
 does not rewrite them. This script compares both files with ClinGen's current
 gene-disease validity download, matched by HGNC ID, and reports:
 
@@ -93,7 +93,7 @@ def main():
     if moves:
         sections.append("### Now curated by ClinGen's CMT panel\n\nMove these into the main table, with a dated changelog entry.\n\n" + "\n".join(moves))
     if listed_changes:
-        sections.append("### Listed genes whose ClinGen curations changed\n\nRe-read each curation, then update `clingen_status` and `clingen_scope` by hand.\n\n" + "\n".join(listed_changes))
+        sections.append("### Listed genes whose ClinGen curations changed\n\nRe-read each curation, then update `clingen_status` and `clingen_scope` in the list.\n\n" + "\n".join(listed_changes))
     if excluded_changes:
         sections.append("### Excluded genes whose curations changed\n\nRun `python3 tools/fill-excluded-curations.py`, and check whether the change affects the exclusion.\n\n" + "\n".join(excluded_changes))
 

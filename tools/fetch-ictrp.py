@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search the WHO ICTRP for the trial columns and list records to check by hand.
+"""Search the WHO ICTRP for the trial columns and list records to compare with ClinicalTrials.gov.
 
 The WHO International Clinical Trials Registry Platform (ICTRP,
 https://trialsearch.who.int/) gathers records from ClinicalTrials.gov and the
@@ -10,15 +10,15 @@ the same steps a person takes in a browser. If the portal ever answers with a
 CAPTCHA, the script stops; it never tries to get past one.
 
 Terms searched: every gene with a therapy_programs row in
-data/hand-checked-sources.csv, plus the condition terms in CONDITIONS.
+data/value-sources.csv, plus the condition terms in CONDITIONS.
 Each term's export is cached in cache/ictrp/ (pass --refresh to search again).
 The exports include registry contact details, so they stay in cache/, which
 git ignores.
 
 Output: interventional records that have no NCT number, either as their own
 ID or among their secondary IDs, with the terms that found them. These are
-the candidates for a hand check against ClinicalTrials.gov by drug, sponsor,
-and date. Nothing in data/ is changed.
+the candidates to compare, one at a time, with ClinicalTrials.gov by drug,
+sponsor, and date. Nothing in data/ is changed.
 
 Uses only the Python 3 standard library. Searches are slow (30 seconds to a
 few minutes each), and the script waits between them.
@@ -76,7 +76,7 @@ def search(term):
     form.update({"TextBox1": term, "Button1": "Search"})
     results = post(form).read().decode("utf-8", "replace")
     if re.search(r"(?i)captcha", results):
-        sys.exit("The ICTRP asked for a CAPTCHA. Stopping; search by hand in a browser.")
+        sys.exit("The ICTRP asked for a CAPTCHA. Stopping; search in a browser instead.")
     if 'name="Button7"' not in results:
         return b""
     form = hidden_fields(results)
@@ -85,7 +85,7 @@ def search(term):
 
 
 def terms():
-    genes = sorted({r["gene"] for r in csv.DictReader(open(os.path.join(DATA, "hand-checked-sources.csv"), encoding="utf-8"))
+    genes = sorted({r["gene"] for r in csv.DictReader(open(os.path.join(DATA, "value-sources.csv"), encoding="utf-8"))
                     if r["column"] == "therapy_programs"})
     return CONDITIONS + genes
 
