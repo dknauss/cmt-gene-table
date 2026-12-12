@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 (Additional Genes: Second Rating of the Family Counts)
+
+- Two raters checked the 22 family counts changed on December 7, Claude Sonnet and then OpenAI's Codex blind. They split on when a later report's families may be added. The README now writes the rule out: a later report's families are added when its abstract calls them new or additional, calls their variant novel, or names a population no earlier counted abstract names, with no shared authors. `audits/2026-12-08/two-rater-record.md` gives both raters' values and how each dispute was settled (#32).
+- Fixed errors that hold under either reading (#33): DCTN1 6 to 5, DRP2 9 to 8, and HARS1 6 to 5, each dropping a report that hedges the gene link; TECPR2 21 to 20, dropping three families labelled hereditary spastic paraparesis; and MPV17 7 to 8, counting a 2026 report's four probands as four families and dropping two single cases that meet no test. CNTNAP1 stays at 13 with different families counted. TFG's overlap is now "overlap stated," and DRP2's "no sign of overlap."
+- `data/candidate-paper-counts.csv` now gives three families for PMID 26542466, two for 39567938 (TECPR2), four for 42924061 (MPV17), and two for 29882456 (CNTNAP1), as their abstracts state.
+
 ## 2026-12-11 (Additional Genes: AKAP6 Removed)
 
 - AKAP6 is removed from `data/candidate-genes.csv` and `data/candidate-paper-counts.csv`. It was added without meeting the screen: none of the three neuropathy panels rates it Green or Amber. The list now has 58 genes. The December 7 audit covered all 59 genes listed at the time.
