@@ -7,8 +7,8 @@ it. A row is replaced only when its source is fetched again, so a value is
 never guessed. "not recorded" marks a source that hasn't been fetched since
 the file was added (December 2026).
 
-Hand-checked sources (OMIM, PubMed, ClinicalTrials.gov, and others) are not
-listed here: each of their values carries its own access date in the data.
+Individually sourced values (OMIM, PubMed, ClinicalTrials.gov, and others) are not
+listed here: each carries its own access date in the data.
 """
 import csv, datetime, os
 

@@ -50,7 +50,7 @@ A gene stays in the table once ClinGen's CMT expert panel has curated it, whatev
 | `curation_names_basis` | Build notes | How those names were matched to the curation |
 | `other_gene_names` | Mondo via Monarch | Other subtype names with a causal link to the gene that this curation does not cover. The rating in this row does not apply to them |
 | `unverified_names` | Mondo via Monarch | Names that come only from Monarch correlated (not causal) associations. Kept for review, not presented as subtypes |
-| `rejected_names` | Hand-checked | Names checked and found not to belong to the gene, from `data/name-reviews.csv` (each with a source URL). Left off the page |
+| `rejected_names` | Individually sourced | Names checked and found not to belong to the gene, from `data/name-reviews.csv` (each with a source URL). Left off the page |
 | `clingen_included_omim`, `clingen_excluded_omim` | ClinGen curation page | The OMIM phenotypes ClinGen's panel included in, or excluded from, this curation |
 | `historical_subtype_names` | Mondo via Monarch | Every subtype name linked to the gene, causal or correlated, separated by `; `. Gene-wide, so it is the same for every curation of a gene; use `curation_subtype_names` for the names that go with a rating |
 | `subtype_mondo_ids` | Mondo via Monarch | The Mondo terms those names come from |
@@ -58,10 +58,10 @@ A gene stays in the table once ClinGen's CMT expert panel has curated it, whatev
 | `subtype_review_note` | Build notes | Provenance and anything flagged for human review |
 | `genereviews` | NCBI GeneReviews report files | Chapter title and link for every GeneReviews chapter NCBI maps to the gene, separated by `; `. Starts `[overview only]` when every chapter is an overview |
 | `panelapp` | PanelApp APIs | Rating (Green/Amber/Red), panel, version and gene-page link on Genomics England panel 846 and PanelApp Australia panel 3070 |
-| `phenotype` | Hand-checked | One or more of axonal, demyelinating, intermediate, motor-predominant, sensory-predominant |
-| `therapy_programs` | Hand-checked | Trials of drugs, biologics or gene therapies for the disease in this row, found by the ClinicalTrials.gov and WHO ICTRP searches described below, with phase, status, and a link to the trial's own registry. "None found" means none found by those searches, not that no research exists. A registered trial is not a promising or available treatment |
-| `other_condition_trials` | Hand-checked | Trials that target the gene but in a different condition, such as LTX-002 for SPTLC1 in ALS |
-| `plain_note` | Hand-checked | One sentence in plain language, written for this table |
+| `phenotype` | Individually sourced | One or more of axonal, demyelinating, intermediate, motor-predominant, sensory-predominant |
+| `therapy_programs` | Individually sourced | Trials of drugs, biologics or gene therapies for the disease in this row, found by the ClinicalTrials.gov and WHO ICTRP searches described below, with phase, status, and a link to the trial's own registry. "None found" means none found by those searches, not that no research exists. A registered trial is not a promising or available treatment |
+| `other_condition_trials` | Individually sourced | Trials that target the gene but in a different condition, such as LTX-002 for SPTLC1 in ALS |
+| `plain_note` | Individually sourced | One sentence in plain language, written for this table |
 
 Supporting files:
 - `data/clingen-cmt.csv` holds the ClinGen rows as downloaded.
@@ -72,7 +72,7 @@ Supporting files:
 - `site/pages/index.html` is the template for the GitHub Pages site. `tools/build-exports.py` fills it and writes the downloads to `dist/` (not committed); the column descriptions in the downloads and on the site come from the column table above.
 - `data/links.csv` holds the GeneReviews and PanelApp links, built by `tools/fetch-links.py`.
 - `data/candidate-genes.csv` and `data/candidate-genes-excluded.csv` hold the separate list of additional genes and the screened genes left out of it. See "Additional Neuropathy Genes Outside the Main Table" below.
-- `data/hand-checked-sources.csv` holds every hand-checked value with its source URL, access date and a note. A value with two sources has two rows. A row with a `mondo_id` applies only to that curation; a blank `mondo_id` applies to every curation of the gene. `merge.py` refuses a row without a source URL.
+- `data/value-sources.csv` holds every individually sourced value with its source URL, access date and a note. A value with two sources has two rows. A row with a `mondo_id` applies only to that curation; a blank `mondo_id` applies to every curation of the gene. `merge.py` refuses a row without a source URL.
 
 ### Names Matched to Curations
 
@@ -90,7 +90,7 @@ These are built by script, so they can be regenerated.
 - **GeneReviews:** NCBI's weekly gene-to-chapter files (`NBKid_shortname_genesymbol.txt` and `GRtitle_shortname_NBKid.txt` from [ftp.ncbi.nlm.nih.gov/pub/GeneReviews](https://ftp.ncbi.nlm.nih.gov/pub/GeneReviews/)). Gene-specific chapters are listed first. Some genes are mapped to chapters about other conditions (for example SETX to ataxia chapters); those are kept because NCBI maps them. 50 genes have at least one chapter; 30 of those have overviews only; 20 have none.
 - **PanelApp:** [Genomics England panel 846](https://panelapp.genomicsengland.co.uk/panels/846/), "Hereditary neuropathy or pain disorder" (the NHS Genomic Medicine Service panel for test R78), and [PanelApp Australia panel 3070](https://panelapp-aus.org/panels/3070/), "Hereditary Neuropathy". The panel version at the time of the build is recorded in each value. This is the latest version, not necessarily the signed-off one: on October 13, 2026 the build used v8.38, and the latest signed-off version was v8.30 (August 12, 2026). PanelApp's own terms of use govern reuse of its data. Genomics England's legacy 100,000 Genomes panel 85 is not used for the main table; the screen for the additional list uses it alongside the other two. All 70 genes are on both panels. Genomics England links use its own gene symbols, which are older for some genes (AARS, GARS, MARS, WARS, YARS, SEPT9); matching is done by HGNC ID.
 
-### Hand-Checked Columns
+### Individually Sourced Columns
 
 **Phenotype** values are taken, in this order of preference, from:
 1. a gene-specific GeneReviews chapter that states the neuropathy type;
@@ -100,7 +100,7 @@ These are built by script, so they can be regenerated.
 
 Nothing is inferred from subtype names. SEPTIN9 (neuralgic amyotrophy) is left blank because its condition fits none of the categories.
 
-Where sources disagree, the value used and the disagreement are both recorded in `data/hand-checked-sources.csv` (the `note` column). The current cases:
+Where sources disagree, the value used and the disagreement are both recorded in `data/value-sources.csv` (the `note` column). The current cases:
 - **SH3TC2:** GeneReviews' overview table (Table 4) marks it axonal, but the GeneReviews SH3TC2 chapter calls it demyelinating. The chapter is used.
 - **PRX:** the overview marks it axonal. The cited review (Dubourg et al 2006) lists it among demyelinating recessive CMT genes, and that is used.
 - **GJB1:** the overview marks it axonal, demyelinating and intermediate. The GeneReviews GJB1 chapter classes it as intermediate, and that is used.
@@ -215,7 +215,7 @@ Families that share a founder variant, or a later paper that shares authors and 
 
 The excluded file has `gene`, `hgnc_id`, `panelapp`, `category`, `reason`, `clingen_curations` (every ClinGen gene-disease validity curation the gene has, as "disease (classification, inheritance, panel, date)" separated by `; `, or "not curated"), and `date_checked`. `tools/fill-excluded-curations.py` fills `clingen_curations` from ClinGen's download, matching by HGNC ID.
 
-The additional list is checked by hand, not rebuilt by the monthly job. Instead, the monthly job runs `tools/check-candidate-drift.py`, which compares both files with ClinGen's current download and opens an issue (or comments on the open one) when a listed or excluded gene's curations change. `tools/build-exports.py` refuses to build if a gene appears in both lists, so a listed gene that ClinGen's CMT panel curates must be moved to the main table and given a dated changelog entry. It also refuses to build if a listed gene has no Green or Amber rating on any of the three neuropathy panels.
+The additional list is edited directly, not rebuilt by the monthly job. Instead, the monthly job runs `tools/check-candidate-drift.py`, which compares both files with ClinGen's current download and opens an issue (or comments on the open one) when a listed or excluded gene's curations change. `tools/build-exports.py` refuses to build if a gene appears in both lists, so a listed gene that ClinGen's CMT panel curates must be moved to the main table and given a dated changelog entry. It also refuses to build if a listed gene has no Green or Amber rating on any of the three neuropathy panels.
 
 ## Rebuilding
 
@@ -229,8 +229,8 @@ python3 tools/fetch-monarch.py    # cache Monarch/Mondo lookups in cache/
 python3 tools/build-subtypes.py   # derive subtype names (writes subtype-names.csv and subtype-terms.csv)
 python3 tools/fetch-clingen-phenotypes.py  # included/excluded OMIM phenotypes per curation (add --refresh)
 python3 tools/fetch-links.py      # GeneReviews and PanelApp links (add --refresh to bypass cache/)
-python3 tools/fetch-ictrp.py > ictrp-check.csv  # WHO ICTRP records with no NCT number, to check by hand
-python3 tools/merge.py            # write data/cmt-genes.csv, adding data/hand-checked-sources.csv
+python3 tools/fetch-ictrp.py > ictrp-check.csv  # WHO ICTRP records with no NCT number, to compare one at a time with ClinicalTrials.gov
+python3 tools/merge.py            # write data/cmt-genes.csv, adding data/value-sources.csv
 python3 tools/fetch-aliases.py    # previous HGNC symbols for the page search
 python3 tools/fill-excluded-curations.py  # ClinGen curations for the excluded genes (add --refresh, or --check)
 python3 tools/check-candidate-drift.py  # report ClinGen changes for the listed and excluded genes (add --refresh)
@@ -238,13 +238,13 @@ python3 tools/build-page-table.py # site/table-body.html and site/candidate-tabl
 python3 tools/build-exports.py    # dist/: Excel, CSV, JSON, Data Package and the Pages site
 ```
 
-A monthly GitHub Actions job is configured to run these steps and open a pull request when ClinGen, Mondo, GeneReviews or PanelApp data change. It first completed a run on November 3, 2026. The published table on cmt.blog is updated separately from `site/table-body.html`. Hand-checked values are not refreshed automatically. Re-check trial statuses by hand. Changes are reviewed by hand before merging.
+A monthly GitHub Actions job is configured to run these steps and open a pull request when ClinGen, Mondo, GeneReviews or PanelApp data change. It first completed a run on November 3, 2026. The published table on cmt.blog is updated separately from `site/table-body.html`. Individually sourced values are not refreshed automatically. Trial statuses must be checked again in their registries. Dan reviews each change before merging.
 
 ### Source Versions
 
 The sources update on their own schedules: ClinGen when a panel approves a curation, PanelApp with each panel version, and Monarch with each knowledge-graph release. Two builds a month apart can differ only because a source changed. So `data/source-versions.csv` records, for each automated source, the version the source reports and the date it was downloaded. The fetch scripts write a row only when they actually download the source, and Monarch's row only when every lookup came from that run, so a cached file never gets a new date, and a source that hasn't changed keeps its row as it was. The file ships with every release. I added this file after reading [Sameer Malik’s post](https://www.linkedin.com/feed/update/urn:li:activity:7503343101080547328) on databases that update on different schedules.
 
-Sources fetched before this file was added in December 2026 say "not recorded" where the version wasn't saved at the time. The PanelApp versions come from the `panelapp` values, and the November 23 dates come from that refresh's changelog entry. Hand-checked values (OMIM, PubMed, ClinicalTrials.gov, and the rest) aren't listed here, because each one carries its own access date in the data.
+Sources fetched before this file was added in December 2026 say "not recorded" where the version wasn't saved at the time. The PanelApp versions come from the `panelapp` values, and the November 23 dates come from that refresh's changelog entry. Individually sourced values (OMIM, PubMed, ClinicalTrials.gov, and the rest) aren't listed here, because each one carries its own access date in the data.
 
 | Column | Source | Description |
 |---|---|---|
@@ -272,7 +272,7 @@ The workflow creates the GitHub release with the four files attached, and Zenodo
 - **ClinGen** gene-disease validity curations: public domain (CC0). Data from [search.clinicalgenome.org](https://search.clinicalgenome.org/kb/gene-validity).
 - **Mondo** disease ontology (Mondo Disease Ontology), CC BY 4.0, retrieved through the [Monarch Initiative API](https://api-v3.monarchinitiative.org/) (CC BY 4.0). Cite: Vasilevsky NA et al., "Mondo: integrating disease terminology across communities," *Genetics* 232, no. 4 (2026): iyaf215, [doi:10.1093/genetics/iyaf215](https://doi.org/10.1093/genetics/iyaf215). (The 2022 medRxiv preprint, [doi:10.1101/2022.04.13.22273750](https://doi.org/10.1101/2022.04.13.22273750), is superseded.) Mondo is a name, not an acronym: it comes from the Latin *mundus*, "world." Only its IDs are written in capitals, with the prefix `MONDO:`, as in `MONDO:0007309`; column names such as `mondo_id` stay lower case.
 - **OMIM**: identifiers only. OMIM's terms do not allow its content to be redistributed.
-- **GeneReviews®**: © 1993–2026 University of Washington, Seattle. GeneReviews permits noncommercial research reproduction only, with credit and a link. This table links to chapters and records their titles. It does not copy chapter text. Neuropathy types and other facts drawn from GeneReviews are cited per row in `data/hand-checked-sources.csv`. See the [GeneReviews Copyright Notice and Usage Disclaimer](https://www.ncbi.nlm.nih.gov/books/n/gene/GRcopyright_permiss/).
+- **GeneReviews®**: © 1993–2026 University of Washington, Seattle. GeneReviews permits noncommercial research reproduction only, with credit and a link. This table links to chapters and records their titles. It does not copy chapter text. Neuropathy types and other facts drawn from GeneReviews are cited per row in `data/value-sources.csv`. See the [GeneReviews Copyright Notice and Usage Disclaimer](https://www.ncbi.nlm.nih.gov/books/n/gene/GRcopyright_permiss/).
 - **PanelApp** ([Genomics England](https://panelapp.genomicsengland.co.uk/) and [PanelApp Australia](https://panelapp-aus.org/)): the table records a link, the panel version and each gene's public traffic-light rating. It does not copy evidence text or reviews. Check each site's terms before reuse. Genomics England's terms restrict commercial and diagnostic use, and this table must not be used for diagnosis.
 - **ClinicalTrials.gov**: US National Library of Medicine; public data.
 - **WHO ICTRP**: World Health Organization; trial records are cited by registry ID and linked to the registry that holds them.
@@ -282,7 +282,7 @@ The data in `data/` is released under [CC BY 4.0](LICENSE-DATA). Credit "Open CM
 
 ## AI use
 
-I built this table with AI, mainly Anthropic’s Claude models, which are credited in the commit history. Claude drafted the hand-checked values (neuropathy type, trial listings, and plain-language notes), the list of additional genes, and its family counts, including the PubMed searches behind them, and wrote nearly all the code. GitHub’s Copilot fixed one fetch script. ClinGen’s genes, diseases, and ratings are copied by script, and subtype names are converted from Mondo by script. On December 7, 2026, Claude Sonnet, in a separate session, checked a random sample of 25 hand-checked values and all 59 family counts, and OpenAI’s Codex then checked the same work blind. On December 8, the two raters checked the 22 family counts changed after that audit, Codex again blind; I settled the disputes by writing down the addition rule, as `audits/2026-12-08/two-rater-record.md` explains. Neither rater has checked other changes made after December 7. I review changes before they’re published and decide disputed counts.
+I built this table with AI, mainly Anthropic’s Claude models, which are credited in the commit history. Claude drafted the individually sourced values (neuropathy type, trial listings, and plain-language notes), the list of additional genes, and its family counts, including the PubMed searches behind them, and wrote nearly all the code. GitHub’s Copilot fixed one fetch script. ClinGen’s genes, diseases, and ratings are copied by script, and subtype names are converted from Mondo by script. On December 7, 2026, Claude Sonnet, in a separate session, checked a random sample of 25 individually sourced values and all 59 family counts, and OpenAI’s Codex then checked the same work blind. On December 8, the two raters checked the 22 family counts changed after that audit, Codex again blind; I settled the disputes by writing down the addition rule, as `audits/2026-12-08/two-rater-record.md` explains. Neither rater has checked other changes made after December 7. I review changes before they’re published and decide disputed counts.
 
 ## Corrections
 

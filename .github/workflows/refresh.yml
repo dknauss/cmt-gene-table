@@ -29,7 +29,7 @@ jobs:
           python3 tools/fetch-aliases.py
           python3 tools/build-page-table.py
       - name: Report ClinGen changes for the additional genes
-        # The additional-genes list is checked by hand, so this only reports.
+        # The additional-genes list is edited directly, not rebuilt by this job, so this only reports.
         # One open issue collects the reports; later months add comments.
         env:
           GH_TOKEN: ${{ github.token }}

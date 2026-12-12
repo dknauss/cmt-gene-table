@@ -4,7 +4,7 @@
 Downloads ClinGen's public CSV (CC0), keeps the curations made by the
 Charcot-Marie-Tooth Disease Gene Curation Expert Panel, and writes
 data/clingen-cmt.csv. Columns that ClinGen does not supply are left
-blank for hand review, so nothing in the output is guessed.
+blank for review, so nothing in the output is guessed.
 
 Usage: python3 tools/build-gene-table.py [path-to-downloaded-clingen.csv]
 """
