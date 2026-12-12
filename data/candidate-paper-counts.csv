@@ -17,7 +17,7 @@ CNTNAP1,27818385,2016,Vallat,patients,2,3,"three patients from two unrelated, no
 CNTNAP1,27668699,2017,Mehta,patients,1,1,we identified a novel CNTNAP1 homozygous missense mutation (p.Arg388Pro) in the proband
 CNTNAP1,28374019,2017,Hengel,patients,2,5,3 novel CNTNAP1 mutations in 5 patients from 2 families
 CNTNAP1,29511323,2018,Low,patients,6,7,We report 7 additional patients ascertained through exome sequencing / 9 novel CNTNAP1 variants in 6 families
-CNTNAP1,29882456,2018,Conant,patients,1,1,These 2 families illustrate severe progressive peripheral demyelinating neuropathy
+CNTNAP1,29882456,2018,Conant,patients,2,1,These 2 families illustrate severe progressive peripheral demyelinating neuropathy
 CNTNAP1,30686628,2019,Lesmana,patients,1,2,"A novel, heterozygous compound mutation of CNTNAP1 was identified in both siblings."
 CNTNAP1,35058287,2022,Ravikumar,patients,1,1,confirmed CHN as the aetiology for this floppy neonate
 CNTNAP1,39583069,2024,Wang,patients,1,1,"revealed a novel mutation in the CNTNAP1 gene, consistent with a diagnosis of CHN3"
@@ -69,7 +69,7 @@ MPV17,26437932,2015,Choi,patients,2,2,A novel homozygous MPV17 mutation in two f
 MPV17,30298599,2019,Baumann,patients,2,5,we describe five additional patients from two unrelated families with sensorimotor axonal neuropathy
 MPV17,39461114,2024,Ababneh,patients,1,1,from a Charcot-Marie-Tooth disease type 2EE (CMT2EE) patient with a homozygous missense mutation in the MPV17 gene
 MPV17,40869966,2025,Ipek,patients,1,1,"Other variants were identified in the NEFH (CMT2CC), DYNC1H1 (CMT2O), and MPV17 (CMT2EE) genes."
-MPV17,42924061,2026,Europa,patients,1,4,Compound heterozygous MPV17 variants (p.Gln36Ter; p.Arg125Trp) were found in four probands of African ancestry with CMT2 or CMTi
+MPV17,42924061,2026,Europa,patients,4,4,Compound heterozygous MPV17 variants (p.Gln36Ter; p.Arg125Trp) were found in four probands of African ancestry with CMT2 or CMTi
 MT-TV,32715519,2020,Fay,patients,1,not stated,"a mutation in the mt-tRNAVal , in a Venezuelan family"
 MT-TV,38371303,2023,Cao,patients,1,4,we report a Chinese family harboring the m.1661A>G variant / four affected family members
 MYO9B,36260368,2023,Cipriani,patients,2,not stated,"We identified rare, recessive variants in the MYO9B (myosin IX) gene in two families with CMT2"
@@ -142,9 +142,9 @@ SPG11,26556829,2016,Montecchiani,patients,12,not stated,we identified 15 ALS5/SP
 SPTAN1,31332438,2019,Beijer,patients,3,not stated,in three separate dominant hereditary motor neuropathy families
 SURF1,24027061,2013,Echaniz-Laguna,patients,2,3,We found SURF1 mutations in 5% of families (2/41) / All 3 patients with SURF1-associated CMT4
 TECPR2,23176824,2012,Oz-Levi,patients,3,5,We studied five individuals from three Jewish Bukharian families
-TECPR2,26542466,2016,Heimer,patients,"not stated (plural, 2 or more)",3,We report here 3 additional patients from unrelated non-Bukharian families
+TECPR2,26542466,2016,Heimer,patients,3,3,We report here 3 additional patients from unrelated non-Bukharian families
 TECPR2,33847017,2021,Neuser,patients,15,17,we identified 17 individuals from 15 families with bi-allelic TECPR2-variants
-TECPR2,39567938,2024,Moeinafshar,patients,1,2,We identified two new cases of HSAN9 with a shared novel variant of TECPR2
+TECPR2,39567938,2024,Moeinafshar,patients,2,2,We identified two new cases of HSAN9 with a shared novel variant of TECPR2
 TFG,22883144,2012,Ishiura,patients,4,not stated,two previously reported families and two new families / an identical c.854C>T (p.Pro285Leu) mutation in the TRK-fused gene (TFG) in the four families
 TFG,23553329,2013,Lee,patients,1,28,Twenty-eight individuals (12 men and 16 women) from a Korean family with HMSN-P.
 TFG,25098539,2014,Tsai,patients,1,27,a large Taiwanese family with a dominantly inherited adult-onset motor and sensory axonal neuropathy
