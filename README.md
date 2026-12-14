@@ -287,3 +287,7 @@ I built this table with AI, mainly Anthropic’s Claude models, which are credit
 ## Corrections
 
 Open an issue or [contact cmt.blog](https://cmt.blog/contact/). Corrections are logged with dates in [CHANGELOG.md](CHANGELOG.md).
+
+## Support This Work
+
+Dan Knauss keeps this table for [cmt.blog](https://cmt.blog). You can support it through [GitHub Sponsors](https://github.com/sponsors/dknauss). Donations also support two other cmt.blog projects: [Trial Watch](https://cmt.blog/tag/trial-watch/), a regular report on the status of CMT clinical trials, and [Research Watch](https://cmt.blog/research-watch/), which lists new CMT trials and research papers as they appear, each with a short note and a link to the registry record or paper.
