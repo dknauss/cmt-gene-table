@@ -1,6 +1,6 @@
 # Open CMT Gene Table
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23371750.svg)](https://doi.org/10.5281/zenodo.23371750) [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/dknauss/cmt-gene-table/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dknauss/cmt-gene-table) [![Data package](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml/badge.svg)](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml) [![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23371750.svg)](https://doi.org/10.5281/zenodo.23371750) [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/dknauss/cmt-gene-table/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dknauss/cmt-gene-table) [![Data package](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml/badge.svg)](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml) [![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu) [![REUSE](https://github.com/dknauss/cmt-gene-table/actions/workflows/reuse.yml/badge.svg)](https://github.com/dknauss/cmt-gene-table/actions/workflows/reuse.yml)
 
 <a href="#open-science-badges"><img src="docs/badges/cos-open-data.png" alt="Open Data badge (Center for Open Science)" height="60"></a> <a href="#open-science-badges"><img src="docs/badges/cos-open-materials.png" alt="Open Materials badge (Center for Open Science)" height="60"></a>
 
@@ -293,7 +293,7 @@ Badge images: Center for Open Science.
 - **WHO ICTRP**: World Health Organization; trial records are cited by registry ID and linked to the registry that holds them.
 - **PubMed** abstracts are cited by link only.
 
-The data in `data/` is released under [CC BY 4.0](LICENSE-DATA). Credit "Open CMT Gene Table (cmt.blog), using ClinGen (CC0) and Mondo (CC BY 4.0)". The scripts in `tools/` are under the [MIT License](LICENSE).
+The data in `data/` is released under [CC BY 4.0](LICENSE-DATA). Credit "Open CMT Gene Table (cmt.blog), using ClinGen (CC0) and Mondo (CC BY 4.0)". The scripts in `tools/` are under the [MIT License](LICENSE). Every file’s licence and copyright are listed in `REUSE.toml`, following the [REUSE](https://reuse.software/) specification, with the licence texts in `LICENSES/`: the files copied from ClinGen are CC0, the data, audits, and documentation are CC BY 4.0, the badge images belong to the Center for Open Science, and everything else is MIT. The REUSE badge shows whether the latest check passed.
 
 ## AI use
 
