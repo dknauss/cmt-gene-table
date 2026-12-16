@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23371750.svg)](https://doi.org/10.5281/zenodo.23371750) [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/dknauss/cmt-gene-table/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dknauss/cmt-gene-table) [![Data package](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml/badge.svg)](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml) [![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu) [![REUSE](https://github.com/dknauss/cmt-gene-table/actions/workflows/reuse.yml/badge.svg)](https://github.com/dknauss/cmt-gene-table/actions/workflows/reuse.yml)
 
-<a href="#open-science-badges"><img src="docs/badges/cos-open-data.png" alt="Open Data badge (Center for Open Science)" height="60"></a> <a href="#open-science-badges"><img src="docs/badges/cos-open-materials.png" alt="Open Materials badge (Center for Open Science)" height="60"></a>
+<a href="#open-science-badges"><img src="docs/badges/cos-open-data.png" align="right" alt="Open Data badge (Center for Open Science)" height="60"></a> <a href="#open-science-badges"><img src="docs/badges/cos-open-materials.png" align="right" alt="Open Materials badge (Center for Open Science)" height="60"></a>
 
 An open, downloadable table of the genes linked to Charcot-Marie-Tooth disease (CMT) and related inherited neuropathies. For each ClinGen gene-disease curation it gives:
 - the ClinGen evidence rating;
