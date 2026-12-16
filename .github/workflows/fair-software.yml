@@ -1,0 +1,28 @@
+name: fair-software
+
+# Checks the repository against the five fair-software.eu recommendations
+# (public repository, licence, registry, citation, and a quality checklist)
+# with the Netherlands eScience Center's howfairis tool. The README's
+# fair-software badge records the result; this job reports it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  howfairis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install howfairis
+      - name: Check the repository
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: howfairis "https://github.com/${{ github.repository }}" --branch "$BRANCH" || true

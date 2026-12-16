@@ -1,6 +1,8 @@
 # Open CMT Gene Table
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23371750.svg)](https://doi.org/10.5281/zenodo.23371750)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23371750.svg)](https://doi.org/10.5281/zenodo.23371750) [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/dknauss/cmt-gene-table/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dknauss/cmt-gene-table) [![Data package](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml/badge.svg)](https://github.com/dknauss/cmt-gene-table/actions/workflows/validate.yml)
+
+<a href="#open-science-badges"><img src="docs/badges/cos-open-data.png" alt="Open Data badge (Center for Open Science)" height="60"></a> <a href="#open-science-badges"><img src="docs/badges/cos-open-materials.png" alt="Open Materials badge (Center for Open Science)" height="60"></a>
 
 An open, downloadable table of the genes linked to Charcot-Marie-Tooth disease (CMT) and related inherited neuropathies. For each ClinGen gene-disease curation it gives:
 - the ClinGen evidence rating;
@@ -264,6 +266,19 @@ git tag v2026.11 && git push origin v2026.11
 ```
 
 The workflow creates the GitHub release with the four files attached, and Zenodo archives the release with a DOI.
+
+## Open Science Badges
+
+<img src="docs/badges/cos-open-data.png" alt="Open Data badge" height="80"> <img src="docs/badges/cos-open-materials.png" alt="Open Materials badge" height="80">
+
+The Open CMT Gene Table claims the Center for Open Science’s [Open Data and Open Materials badges](https://www.cos.io/initiatives/badges) by disclosure. I make the statements below as the table’s maintainer, and no journal or outside reviewer has checked them.
+
+- **Open Data.** Every release is archived at Zenodo ([10.5281/zenodo.23371750](https://doi.org/10.5281/zenodo.23371750)) under CC BY 4.0. Each column is described in `datapackage.json` and on the Excel file’s Columns sheet. The data are derived from public sources (ClinGen, Mondo, OMIM, GeneReviews, PanelApp, and the trial registries). Each value links to its source, so an independent researcher can check or rebuild the table.
+- **Open Materials.** The scripts that fetch and build the table, the rating audits in `audits/`, and the rebuild instructions above are in the same Zenodo archive, under the MIT licence.
+
+Three other marks are checked by machine. The source code is archived by [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/dknauss/cmt-gene-table). The “Data package” badge shows whether the latest build passes [Frictionless](https://frictionlessdata.io/) validation against `datapackage.json`. The fair-software badge shows how many of the five [fair-software.eu](https://fair-software.eu/) recommendations the repository meets, as checked by the `fair-software` workflow.
+
+Badge images: Center for Open Science.
 
 ## Sources and Licences
 
