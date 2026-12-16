@@ -1,0 +1,30 @@
+name: Validate data package
+
+# Builds the downloads and checks them against the Frictionless Data Package
+# description (column types, required fields, and the schema in
+# dist/datapackage.json). Runs on every push and pull request that touches the
+# data or the export script. The README's "Data package" badge shows its status.
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "tools/build-exports.py", ".github/workflows/validate.yml"]
+  pull_request:
+    paths: ["data/**", "tools/build-exports.py", ".github/workflows/validate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5 frictionless
+      - run: python3 tools/build-exports.py
+      - name: Validate the data package
+        run: cd dist && frictionless validate datapackage.json

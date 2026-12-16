@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 (Open Science Badges and Archive Checks)
+
+- The README and the Pages site claim the Center for Open Science’s Open Data and Open Materials badges by disclosure, with the statement in a new “Open Science Badges” section. No outside reviewer has checked the claim.
+- Software Heritage now archives the source code, and the README links the archive.
+- A new `validate` workflow builds the downloads and checks them against `datapackage.json` on every change to the data, and a new `fair-software` workflow checks the repository against the fair-software.eu recommendations. The README shows both results as badges.
+
 ## 2026-12-12 (Wording: Individually Sourced Values)
 
 - The columns and values formerly called “hand-checked” are now called “individually sourced”: each value has its own row with a source URL, access date, and note. Only a random sample of 25 values was audited (December 7), so the new name makes no claim that every value was checked.
