@@ -1,0 +1,39 @@
+# REUSE metadata: the licence and copyright of every file, in one place.
+# See https://reuse.software/. Licence texts are in LICENSES/.
+# Later annotations override earlier ones for the paths they match.
+version = 1
+
+# Code, workflows, site templates, and repository files
+[[annotations]]
+path = "**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dan Knauss"
+SPDX-License-Identifier = "MIT"
+
+# The table, its generated page bodies, and the audit records
+[[annotations]]
+path = ["data/**", "site/*.html", "site/gene-aliases.json", "audits/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dan Knauss"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Copied from ClinGen, which releases its curations as CC0
+[[annotations]]
+path = ["data/clingen-cmt.csv", "data/clingen-phenotypes.csv"]
+precedence = "override"
+SPDX-FileCopyrightText = "Clinical Genome Resource (ClinGen)"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Documentation
+[[annotations]]
+path = ["README.md", "CHANGELOG.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Dan Knauss"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Open Science badge images, used with attribution to their source
+[[annotations]]
+path = "docs/badges/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Center for Open Science"
+SPDX-License-Identifier = "CC-BY-4.0"

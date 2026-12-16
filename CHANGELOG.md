@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (REUSE Licensing Metadata)
+
+- Every file’s licence and copyright are now listed in `REUSE.toml`, with the licence texts in `LICENSES/` (MIT, CC BY 4.0, and CC0 for the files copied from ClinGen). A new `REUSE` workflow checks this on every change, and the README shows its result. No licence has changed.
+
 ## 2026-12-16 (Open Science Badges and Archive Checks)
 
 - The README and the Pages site claim the Center for Open Science’s Open Data and Open Materials badges by disclosure, with the statement in a new “Open Science Badges” section. No outside reviewer has checked the claim.
