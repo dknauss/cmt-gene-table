@@ -252,7 +252,7 @@ def jsonld(rows, ver):
         "name": TITLE,
         "description": "Genes linked to Charcot-Marie-Tooth disease (CMT) and related inherited neuropathies, one row per ClinGen gene-disease curation, with the subtype names that go with each rating, inheritance, GeneReviews and PanelApp links, registered drug trials and a plain-language note. Every individually sourced value carries a source URL.",
         "url": PAGES,
-        "sameAs": [BLOG, REPO],
+        "sameAs": [BLOG, "https://doi.org/10.5281/zenodo.23371750", REPO],
         "identifier": "https://doi.org/10.5281/zenodo.23371750",
         "version": ver,
         "dateModified": datetime.date.today().isoformat(),
