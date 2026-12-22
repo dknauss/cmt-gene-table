@@ -279,7 +279,7 @@ def candidate_body(cand):
         later = [p.strip() for p in r["more_pmids"].split(";") if p.strip()]
         if later:
             src += "; also " + ", ".join(f'<a href="https://pubmed.ncbi.nlm.nih.gov/{html.escape(p)}/">PMID {html.escape(p)}</a>' for p in later)
-        search = " ".join([r["gene"], r["hgnc_id"], r["reported_disease"], r["omim_phenotype"], INH.get(r["inheritance"], r["inheritance"]), status])
+        search = " ".join([r["gene"], r["hgnc_id"], r["reported_disease"], r["omim_phenotype"], INH.get(r["inheritance"], r["inheritance"]), status, r["evidence_note"], r["clingen_status"]])
         body.append(
             f'<tr data-search="{html.escape(search.lower())}">'
             f'<th scope="row">{html.escape(r["gene"])}</th>'
@@ -291,6 +291,12 @@ def candidate_body(cand):
             "</tr>"
         )
     return "\n".join(body)
+
+
+def has_trials(r):
+    """True when the row lists a registered trial in its own condition."""
+    v = r["therapy_programs"].strip().lower()
+    return bool(v) and not v.startswith("none")
 
 
 def build_page(rows, fields, guide, ver, sizes, cand):
@@ -312,9 +318,12 @@ def build_page(rows, fields, guide, ver, sizes, cand):
             if r[key]:
                 more.append(f"<p><strong>{label}:</strong> {links_html(r[key])}</p>")
         details = f"<details><summary>More<span class=\"sr\"> about {html.escape(r['gene'])}</span></summary>{''.join(more)}</details>" if more else ""
-        search = " ".join([r["gene"], r["hgnc_id"], r["mondo_id"], r["clingen_disease_label"], r["historical_subtype_names"], r["unverified_names"], r["phenotype"], INH.get(r["inheritance"], r["inheritance"])])
+        trials = has_trials(r)
+        search = " ".join([r["gene"], r["hgnc_id"], r["mondo_id"], r["clingen_disease_label"], r["curation_subtype_names"], r["other_gene_names"], r["historical_subtype_names"], r["unverified_names"], r["phenotype"], INH.get(r["inheritance"], r["inheritance"]), r["clingen_classification"], r["plain_note"]]
+                           + (["trials", r["therapy_programs"]] if trials else []) + ([r["other_condition_trials"]] if r["other_condition_trials"] else []))
         body.append(
-            f'<tr data-search="{html.escape(search.lower())}">'
+            f'<tr data-search="{html.escape(search.lower())}" data-rating="{html.escape(r["clingen_classification"])}"'
+            f' data-inheritance="{html.escape(INH.get(r["inheritance"], r["inheritance"]))}" data-trials="{"1" if trials else ""}">'
             f'<th scope="row">{html.escape(r["gene"])}</th>'
             f"<td>{cell}</td>"
             f"<td>{html.escape(r['clingen_disease_label'])}<br><span class=\"minor\">{html.escape(r['mondo_id'])}</span></td>"
@@ -342,6 +351,7 @@ def build_page(rows, fields, guide, ver, sizes, cand):
                .replace("{{CAND_GENES}}", str(len(cand["rows"])))
                .replace("{{CAND_EXCLUDED}}", str(len(cand["excluded"])))
                .replace("{{ALIASES}}", aliases)
+               .replace("{{GENE_SEARCH_JS}}", open(os.path.join(ROOT, "site", "gene-search.js"), encoding="utf-8").read())
                .replace("{{COLUMNS}}", columns_html)
                .replace("{{JSONLD}}", json.dumps(jsonld(rows, ver), ensure_ascii=False, indent=1).replace("</", "<\\/"))
                .replace("{{REPO}}", REPO)
