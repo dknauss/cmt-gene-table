@@ -293,6 +293,17 @@ def candidate_body(cand):
     return "\n".join(body)
 
 
+def release():
+    """The current release, its date, and its own DOI, from CITATION.cff."""
+    cff = open(os.path.join(ROOT, "CITATION.cff"), encoding="utf-8").read()
+    get = lambda pat: (re.search(pat, cff, re.M) or [None, ""])[1]
+    return {
+        "version": get(r'^version: "([^"]+)"'),
+        "date": get(r'^date-released: "([^"]+)"'),
+        "doi": get(r'value: "([^"]+)"\n\s+description: "This version'),
+    }
+
+
 def has_trials(r):
     """True when the row lists a registered trial in its own condition."""
     v = r["therapy_programs"].strip().lower()
@@ -340,8 +351,12 @@ def build_page(rows, fields, guide, ver, sizes, cand):
     genes = len({r["gene"] for r in rows})
     kb = lambda n: f"{max(1, round(sizes[n] / 1024))} KB"
     tpl = open(os.path.join(ROOT, "site", "pages", "index.html"), encoding="utf-8").read()
+    rel = release()
     columns_html = "\n".join(f"<tr><th scope=\"row\"><code>{html.escape(f)}</code></th><td>{html.escape(guide[f][0])}</td><td>{html.escape(guide[f][1])}</td></tr>" for f in fields)
     return (tpl.replace("{{VERSION}}", html.escape(ver))
+               .replace("{{RELEASE}}", html.escape(rel["version"]))
+               .replace("{{RELEASE_DATE}}", html.escape(rel["date"]))
+               .replace("{{RELEASE_DOI}}", html.escape(rel["doi"]))
                .replace("{{BUILT}}", datetime.date.today().isoformat())
                .replace("{{ROWS}}", str(len(rows)))
                .replace("{{GENES}}", str(genes))

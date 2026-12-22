@@ -28,7 +28,7 @@ Browse, search and download the table at **[dknauss.github.io/cmt-gene-table](ht
 | Data Package | [datapackage.json](https://github.com/dknauss/cmt-gene-table/releases/latest/download/datapackage.json) | [Frictionless](https://frictionlessdata.io/) description of every column, for loading with types in R or Python |
 | Additional genes | [candidate-genes.csv](https://github.com/dknauss/cmt-gene-table/releases/latest/download/candidate-genes.csv) | The separate list of genes reported with CMT-spectrum disease that are not in the main table; also on the Excel file's Candidates sheet and as `candidate-genes.json` on the site. See "Additional Neuropathy Genes Outside the Main Table" below |
 
-Each monthly update is a [release](https://github.com/dknauss/cmt-gene-table/releases) tagged by year and month (`v2026.10`), with these files attached. The links above always point to the latest release; link to a tagged release when you need a fixed version. To cite the table, use GitHub's "Cite this repository" button (from `CITATION.cff`). Every release is archived at Zenodo: [10.5281/zenodo.23371750](https://doi.org/10.5281/zenodo.23371750) always resolves to the latest version, and each version has its own DOI (v2026.10 is [10.5281/zenodo.23371751](https://doi.org/10.5281/zenodo.23371751)).
+Each monthly update is a [release](https://github.com/dknauss/cmt-gene-table/releases) tagged by year and month (`v2026.10`), with these files attached. The links above always point to the latest release; link to a tagged release when you need a fixed version. To cite the table, use GitHub's "Cite this repository" button (from `CITATION.cff`). Every release is archived at Zenodo: [10.5281/zenodo.23371750](https://doi.org/10.5281/zenodo.23371750) always resolves to the latest version, and each version has its own DOI (v2026.10 is [10.5281/zenodo.23371751](https://doi.org/10.5281/zenodo.23371751)). The current release, v2026.12 ([10.5281/zenodo.24907395](https://doi.org/10.5281/zenodo.24907395)), was published to Zenodo directly and has no GitHub release; `CITATION.cff` names it and the commit its files came from.
 
 You can also [open the CSV in Datasette Lite](https://lite.datasette.io/?csv=https://dknauss.github.io/cmt-gene-table/cmt-genes.csv) to filter and query it in your browser.
 
@@ -259,13 +259,13 @@ Sources fetched before this file was added in December 2026 say "not recorded" w
 
 ### Publishing
 
-Every push to `main` that changes the data rebuilds the [GitHub Pages site](https://dknauss.github.io/cmt-gene-table/) (`.github/workflows/publish.yml`). To publish a version, add a dated entry to `CHANGELOG.md`, update `version` and `date-released` in `CITATION.cff`, then push a tag:
+Every push to `main` that changes the data rebuilds the [GitHub Pages site](https://dknauss.github.io/cmt-gene-table/) (`.github/workflows/publish.yml`). To publish a version, add a dated entry to `CHANGELOG.md`, update `version`, `date-released`, and `commit` in `CITATION.cff`, then push a tag:
 
 ```bash
 git tag v2026.11 && git push origin v2026.11
 ```
 
-The workflow creates the GitHub release with the four files attached, and Zenodo archives the release with a DOI.
+The workflow creates the GitHub release with the four files attached, and Zenodo archives the release with a DOI. Then put the new version DOI in `CITATION.cff`'s “This version” identifier; the data page shows it as the current release.
 
 ## Open Science Badges
 
