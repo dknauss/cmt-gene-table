@@ -66,7 +66,9 @@ h2 { font-size: 1.3rem; margin: 40px 0 12px; }
 .cite code { white-space: normal; }
 .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 8px; }
 .tools label { font-weight: 600; }
-.tools input { font: inherit; padding: .4em .6em; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); min-width: min(320px, 100%); }
+.tools input[type=search], .tools select { font: inherit; padding: .4em .6em; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); min-width: min(320px, 100%); }
+.tools select { min-width: 0; }
+.tools .pair { display: inline-flex; gap: 8px; align-items: center; }
 .scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
 table { border-collapse: collapse; width: 100%; font-size: .93rem; }
 caption { text-align: left; padding: 10px 12px; color: var(--muted); caption-side: top; }
@@ -136,10 +138,16 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <div class="tools">
   <label for="q">Search the table</label>
-  <input id="q" type="search" placeholder="Gene, subtype, Mondo ID, inheritance…" autocomplete="off" aria-describedby="count">
+  <input id="q" type="search" placeholder="Gene, subtype, rating, inheritance…" autocomplete="off" aria-describedby="count">
+  <span class="pair"><label for="f-rating">Rating</label>
+  <select id="f-rating"><option value="">All</option><option>Definitive</option><option>Strong</option><option>Moderate</option><option>Limited</option><option>Disputed</option><option>Refuted</option></select></span>
+  <span class="pair"><label for="f-inheritance">Inheritance</label>
+  <select id="f-inheritance"><option value="">All</option><option>Dominant</option><option>Recessive</option><option>Semidominant</option><option>X-linked</option><option>Mitochondrial</option></select></span>
+  <label><input id="f-trials" type="checkbox"> Has trials</label>
   <span id="count" class="small" role="status" aria-live="polite"></span>
 </div>
-<p class="small">Search also matches previous official gene symbols (SEPT9 finds SEPTIN9). Select a column heading to sort.</p>
+<p class="small" id="also" hidden></p>
+<p class="small">Search ignores spaces and hyphens (CMT 1A finds CMT1A) and also matches older names (HMSN I finds CMT1, Dejerine-Sottas finds DSS) and previous official gene symbols (SEPT9 finds SEPTIN9). Select a column heading to sort.</p>
 
 <div class="scroll">
 <table id="genes">
@@ -157,6 +165,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 {{TBODY}}
   </tbody>
 </table>
+<p class="empty" id="empty-filters" hidden>No rows match these filters. Clear a filter to see more.</p>
 <p class="empty" id="empty" hidden>No gene in this table matches. It may not be curated by ClinGen’s CMT panel yet. Check the <a href="#candidates">additional genes</a> below, or try <a href="https://www.ncbi.nlm.nih.gov/books/NBK1358/">GeneReviews</a> or <a href="https://panelapp.genomicsengland.co.uk/panels/846/">PanelApp</a>.</p>
 </div>
 
@@ -208,47 +217,85 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 </div>
 
 <script>
+{{GENE_SEARCH_JS}}
 (() => {
   const ALIASES = {{ALIASES}};
   const RANK = { Definitive: 1, Strong: 2, Moderate: 3, Limited: 4, Disputed: 5, Refuted: 6 };
+  const S = CMTGeneSearch;
   const q = document.getElementById('q');
+  const fRating = document.getElementById('f-rating');
+  const fInh = document.getElementById('f-inheritance');
+  const fTrials = document.getElementById('f-trials');
+  const also = document.getElementById('also');
   const tbody = document.querySelector('#genes tbody');
   const rows = [...tbody.rows];
   const count = document.getElementById('count');
   const empty = document.getElementById('empty');
+  const emptyFilters = document.getElementById('empty-filters');
   const total = rows.length;
-  const aliasHit = (term) => Object.entries(ALIASES)
-    .filter(([, old]) => old.some(a => a.toLowerCase().includes(term)))
-    .map(([gene]) => gene.toLowerCase());
-  const filter = () => {
-    const term = q.value.trim().toLowerCase();
-    const extra = term ? aliasHit(term) : [];
-    let shown = 0;
-    for (const tr of rows) {
-      const gene = tr.cells[0].textContent.trim().toLowerCase();
-      const hit = !term || tr.dataset.search.includes(term) || extra.includes(gene);
-      tr.hidden = !hit;
-      if (hit) shown++;
-    }
-    count.textContent = term ? `${shown} of ${total} rows` : `${total} rows`;
-    empty.hidden = shown > 0;
-  };
-  q.addEventListener('input', filter);
-  filter();
+  // Each row's search text, with its gene's previous symbols, normalised once.
+  const hay = new Map(rows.map(tr => {
+    const gene = tr.cells[0].textContent.trim();
+    return [tr, S.prepare(tr.dataset.search + ' ' + (ALIASES[gene] || []).join(' ') + S.inheritance(tr.dataset.inheritance))];
+  }));
+  // Hide unused menu choices, so every choice finds something.
+  for (const [sel, key] of [[fRating, 'rating'], [fInh, 'inheritance']]) {
+    const used = new Set(rows.map(tr => tr.dataset[key]));
+    [...sel.options].forEach(o => { if (o.value && !used.has(o.value)) o.remove(); });
+  }
 
   const cq = document.getElementById('cq');
   const crows = [...document.querySelectorAll('#candidates-table tbody tr')];
   const ccount = document.getElementById('ccount');
+  const chay = new Map(crows.map(tr => [tr, S.prepare(tr.dataset.search + S.inheritance(tr.dataset.inheritance))]));
   const cfilter = () => {
-    const term = cq.value.trim().toLowerCase();
+    const test = S.matcher(cq.value);
     let shown = 0;
     for (const tr of crows) {
-      const hit = !term || tr.dataset.search.includes(term);
+      const hit = !test || test(chay.get(tr));
       tr.hidden = !hit;
       if (hit) shown++;
     }
-    ccount.textContent = term ? `${shown} of ${crows.length} genes` : `${crows.length} genes`;
+    ccount.textContent = test ? `${shown} of ${crows.length} genes` : `${crows.length} genes`;
   };
+
+  const filter = () => {
+    const test = S.matcher(q.value);
+    const active = test || fRating.value || fInh.value || fTrials.checked;
+    let shown = 0;
+    let found = 0;
+    for (const tr of rows) {
+      const match = !test || test(hay.get(tr));
+      if (match) found++;
+      const hit = match
+        && (!fRating.value || tr.dataset.rating === fRating.value)
+        && (!fInh.value || tr.dataset.inheritance === fInh.value)
+        && (!fTrials.checked || tr.dataset.trials === '1');
+      tr.hidden = !hit;
+      if (hit) shown++;
+    }
+    // Say when the search also finds genes in the second table.
+    const extra = test ? crows.filter(tr => test(chay.get(tr))).length : 0;
+    count.textContent = (active ? `${shown} of ${total} rows` : `${total} rows`)
+      + (extra ? `; ${extra} in the additional genes` : '');
+    // "Not curated" only when the search itself finds nothing; when the
+    // menus hide what it finds, say so.
+    empty.hidden = shown > 0 || !test || found > 0;
+    emptyFilters.hidden = shown > 0 || (test && found === 0);
+    also.hidden = !extra;
+    if (extra) {
+      also.innerHTML = '';
+      also.append(`${shown ? 'Also' : 'Not in this table, but'} ${extra} ${extra === 1 ? 'match' : 'matches'} in the `);
+      const a = document.createElement('a');
+      a.href = '#candidates';
+      a.textContent = 'additional genes list';
+      a.addEventListener('click', () => { cq.value = q.value; cfilter(); });
+      also.append(a, '.');
+    }
+  };
+  [q].forEach(el => el.addEventListener('input', filter));
+  [fRating, fInh, fTrials].forEach(el => el.addEventListener('change', filter));
+  filter();
   cq.addEventListener('input', cfilter);
   cfilter();
 
