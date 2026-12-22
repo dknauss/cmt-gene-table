@@ -281,7 +281,7 @@ def candidate_body(cand):
             src += "; also " + ", ".join(f'<a href="https://pubmed.ncbi.nlm.nih.gov/{html.escape(p)}/">PMID {html.escape(p)}</a>' for p in later)
         search = " ".join([r["gene"], r["hgnc_id"], r["reported_disease"], r["omim_phenotype"], INH.get(r["inheritance"], r["inheritance"]), status, r["evidence_note"], r["clingen_status"]])
         body.append(
-            f'<tr data-search="{html.escape(search.lower())}">'
+            f'<tr data-search="{html.escape(search.lower())}" data-inheritance="{html.escape(INH.get(r["inheritance"], r["inheritance"]))}">'
             f'<th scope="row">{html.escape(r["gene"])}</th>'
             f"<td>{html.escape(r['reported_disease'])}</td>"
             f"<td>{INH.get(r['inheritance'], html.escape(r['inheritance']))}</td>"

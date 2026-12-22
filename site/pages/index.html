@@ -236,7 +236,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   // Each row's search text, with its gene's previous symbols, normalised once.
   const hay = new Map(rows.map(tr => {
     const gene = tr.cells[0].textContent.trim();
-    return [tr, S.prepare(tr.dataset.search + ' ' + (ALIASES[gene] || []).join(' '))];
+    return [tr, S.prepare(tr.dataset.search + ' ' + (ALIASES[gene] || []).join(' ') + S.inheritance(tr.dataset.inheritance))];
   }));
   // Hide unused menu choices, so every choice finds something.
   for (const [sel, key] of [[fRating, 'rating'], [fInh, 'inheritance']]) {
@@ -247,10 +247,9 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   const cq = document.getElementById('cq');
   const crows = [...document.querySelectorAll('#candidates-table tbody tr')];
   const ccount = document.getElementById('ccount');
-  const chay = new Map(crows.map(tr => [tr, S.prepare(tr.dataset.search)]));
-  const corpus = [...hay.values(), ...chay.values()];
+  const chay = new Map(crows.map(tr => [tr, S.prepare(tr.dataset.search + S.inheritance(tr.dataset.inheritance))]));
   const cfilter = () => {
-    const test = S.matcher(cq.value, corpus);
+    const test = S.matcher(cq.value);
     let shown = 0;
     for (const tr of crows) {
       const hit = !test || test(chay.get(tr));
@@ -261,22 +260,28 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   };
 
   const filter = () => {
-    const test = S.matcher(q.value, corpus);
+    const test = S.matcher(q.value);
     const active = test || fRating.value || fInh.value || fTrials.checked;
     let shown = 0;
+    let found = 0;
     for (const tr of rows) {
-      const hit = (!test || test(hay.get(tr)))
+      const match = !test || test(hay.get(tr));
+      if (match) found++;
+      const hit = match
         && (!fRating.value || tr.dataset.rating === fRating.value)
         && (!fInh.value || tr.dataset.inheritance === fInh.value)
         && (!fTrials.checked || tr.dataset.trials === '1');
       tr.hidden = !hit;
       if (hit) shown++;
     }
-    count.textContent = active ? `${shown} of ${total} rows` : `${total} rows`;
-    empty.hidden = shown > 0 || !test;
-    emptyFilters.hidden = shown > 0 || !!test;
     // Say when the search also finds genes in the second table.
     const extra = test ? crows.filter(tr => test(chay.get(tr))).length : 0;
+    count.textContent = (active ? `${shown} of ${total} rows` : `${total} rows`)
+      + (extra ? `; ${extra} in the additional genes` : '');
+    // "Not curated" only when the search itself finds nothing; when the
+    // menus hide what it finds, say so.
+    empty.hidden = shown > 0 || !test || found > 0;
+    emptyFilters.hidden = shown > 0 || (test && found === 0);
     also.hidden = !extra;
     if (extra) {
       also.innerHTML = '';

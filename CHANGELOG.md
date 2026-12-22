@@ -2,13 +2,14 @@
 
 ## 2026-12-21 (Search: Ratings, Older Names, and the Additional Genes)
 
-A reader reported five search problems on December 21 (#40 to #44). The search rules now live in one file, `site/gene-search.js`, which the data page builds in and cmt.blog's filter copies (`tools/check-search-copy.py` compares the two), so a search gives the same rows on both pages.
+A reader reported five search problems on December 21 (#40 to #44). The search rules now live in one file, `site/gene-search.js`, which the data page builds in and cmt.blog's filter copies, so the same search follows the same rules on both pages. `tools/check-search-copy.py` compares the two, and the `validate` workflow runs it and the new tests in `tests/gene-search.test.mjs`.
 
-- The data page finds ratings, plain-language notes, and trials (Definitive now finds 52 rows), and has Rating, Inheritance, and “Has trials” filters (#40).
-- A search that also matches the additional-genes list says so under the search box, with a link that shows those genes. CMT4D now leads to NDRG1 (#41).
-- Spaces, hyphens, and punctuation are ignored (CMT 1A, CMT-1A, and cmt1a give the same rows). Older and other names work: HMSN I to CMT1, HMSN III and Dejerine-Sottas to DSS, HSAN III to HSAN3, DI-CMT to CMTDI, CMT1X to CMTX1, and AD, AR, and XL to the inheritance patterns. Duplication and deletion find the PMP22 rows (#42).
-- A search matches from the start of a word, so SORD finds SORD and not the middle of “disorder,” and AR no longer matches nearly every row.
-- `tests/gene-search.test.mjs` checks these searches against the built page, and the `validate` workflow runs it.
+- The data page finds ratings, plain-language notes, and trials (Definitive finds every Definitive row), and has Rating, Inheritance, and “Has trials” filters (#40).
+- A search that also matches the additional-genes list says so under the search box and in the row count, with a link that shows those genes. CMT4D now leads to NDRG1 (#41).
+- Spaces, hyphens, and punctuation are ignored, and a subtype typed in pieces counts as one word: CMT 1A, CMT-1A, and cmt1a give the same rows, and “CMT 1A definitive” needs CMT1A. Long and older names work: Charcot-Marie-Tooth, hereditary motor and sensory neuropathy, HMSN I to CMT1, HMSN III and Dejerine-Sottas to DSS, HSAN III to HSAN3, CMT II KK to CMT2KK, DI-CMT to CMTDI, and CMT1X to CMTX1 (#42).
+- AD, AR, and XL, and “autosomal recessive” and the like, match the inheritance column only. Duplication and deletion find PMP22's CMT1A and HNPP rows.
+- A search matches from the start of a word, so SORD finds SORD and not the middle of “disorder.”
+- When the Rating or other menus hide rows the search found, the page says so in place of “may not be curated.”
 
 ## 2026-12-16 (REUSE Licensing Metadata)
 

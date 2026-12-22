@@ -34,3 +34,5 @@ jobs:
           node-version: "22"
       - name: Test the search
         run: node --test tests/*.test.mjs
+      - name: Check that cmt.blog carries the same search rules
+        run: python3 tools/check-search-copy.py

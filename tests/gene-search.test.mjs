@@ -17,21 +17,33 @@ const rows = [];
 for (const [table, re] of [['main', /<table id="genes">([\s\S]*?)<\/table>/], ['additional', /<table id="candidates-table">([\s\S]*?)<\/table>/]]) {
   for (const m of page.match(re)[1].matchAll(/<tr data-search="([^"]*)"[^>]*>\s*<th scope="row">([^<]+)<\/th>/g)) {
     const gene = decode(m[2]);
-    rows.push([table, gene, S.prepare(decode(m[1]) + ' ' + (aliases[gene] || []).join(' '))]);
+    const inh = (m[0].match(/data-inheritance="([^"]*)"/) || [])[1] || '';
+    rows.push([table, gene, S.prepare(decode(m[1]) + ' ' + (aliases[gene] || []).join(' ') + S.inheritance(inh))]);
   }
 }
-const corpus = rows.map((r) => r[2]);
 const find = (query, table = 'main') => {
-  const t = S.matcher(query, corpus);
+  const t = S.matcher(query);
   return rows.filter((r) => r[0] === table && t(r[2])).map((r) => r[1]);
 };
 
+// Expected counts come from the data, so adding a row doesn't break a test.
+const csv = (name) => {
+  const lines = readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8').trim().split('\n');
+  const head = lines[0].split(',');
+  return lines.slice(1).map((l) => {
+    const cells = l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
+    return Object.fromEntries(head.map((h, i) => [h, cells[i]]));
+  });
+};
+const genes = csv('cmt-genes.csv');
+const INH = { AD: 'Dominant', AR: 'Recessive', SD: 'Semidominant', XL: 'X-linked', MT: 'Mitochondrial' };
+
 test('page has both tables', () => {
-  assert.equal(rows.filter((r) => r[0] === 'main').length, 72);
+  assert.equal(rows.filter((r) => r[0] === 'main').length, genes.length);
   assert.ok(rows.filter((r) => r[0] === 'additional').length > 50);
 });
 test('ratings and trials are searchable (#40)', () => {
-  assert.equal(find('Definitive').length, 52);
+  assert.equal(find('Definitive').length, genes.filter((g) => g.clingen_classification === 'Definitive').length);
   assert.ok(find('trial').length >= 10);
 });
 test('subtypes in the additional table are found (#41)', () => {
@@ -47,6 +59,7 @@ test('spacing, hyphens, and older names (#42)', () => {
   assert.deepEqual(find('HSAN III'), find('HSAN3'));
   assert.ok(find('DI-CMT').length > 0);
   assert.ok(find('PMP22 duplication').includes('PMP22'));
+  assert.ok(find('PMP22 deletion').includes('PMP22'));
 });
 test('matches start at a word', () => {
   assert.deepEqual(find('SORD'), ['SORD']);
@@ -56,5 +69,18 @@ test('matches start at a word', () => {
 test('several words narrow the search', () => {
   assert.ok(find('recessive definitive').length < find('recessive').length);
   assert.deepEqual(find('xyzzy'), []);
-  assert.equal(S.matcher('  ', corpus), null);
+  assert.equal(S.matcher('  '), null);
+});
+test('review cases (Codex, December 21)', () => {
+  assert.ok(!find('CMT 1A definitive', 'additional').includes('LMNA'));
+  assert.deepEqual(find('CMT 1 Q'), []);
+  assert.deepEqual(find('Hereditary motor and sensory neuropathy type III'), find('HMSN III'));
+  assert.ok(find('CMT II KK', 'additional').length + find('CMT II KK').length > 0);
+  assert.ok(find('Dejerine Sottas syndrome EGR2').includes('EGR2'));
+  const recessive = genes.filter((g) => g.inheritance === 'AR').length;
+  assert.equal(find('AR').length, recessive);
+  assert.equal(find('autosomal recessive').length, recessive);
+  assert.equal(find('XL').length, genes.filter((g) => g.inheritance === 'XL').length);
+  assert.doesNotThrow(() => find('constructor'));
+  assert.doesNotThrow(() => find('__proto__ toString'));
 });
