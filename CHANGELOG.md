@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 (Current Release Named Everywhere)
+
+- `CITATION.cff` now names v2026.12 (released December 6, DOI 10.5281/zenodo.24907395), the commit its files were built from, and both DOIs. v2026.12 went to Zenodo directly, with no GitHub release, so GitHub’s citation and the data page had still said v2026.11.1 (#43).
+- The data page shows the current release and its DOI, and labels its own build separately (“v2026.12 + later edits”). The publish workflow reads the release from `CITATION.cff` in place of the latest tag.
+- The README says v2026.12 has no GitHub release and adds the `commit` line and version DOI to the publishing steps.
+
 ## 2026-12-21 (Search: Ratings, Older Names, and the Additional Genes)
 
 A reader reported five search problems on December 21 (#40 to #44). The search rules now live in one file, `site/gene-search.js`, which the data page builds in and cmt.blog's filter copies, so the same search follows the same rules on both pages. cmt-blog-site's CI checks that its copy matches this repository's main branch (`tools/check-search-copy.py` does the same locally), and the `validate` workflow runs the new tests in `tests/gene-search.test.mjs`.

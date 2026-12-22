@@ -42,8 +42,11 @@ jobs:
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             echo "VERSION=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
           else
-            last=$(git describe --tags --abbrev=0 2>/dev/null || echo "unreleased")
-            if [ "$(git rev-list -n1 "$last" 2>/dev/null)" = "$(git rev-parse HEAD)" ]; then
+            # The current release is the one CITATION.cff names, which may
+            # have no tag (v2026.12 went to Zenodo directly).
+            last=$(sed -n 's/^version: "\(.*\)"$/\1/p' CITATION.cff)
+            commit=$(sed -n 's/^commit: "\(.*\)"$/\1/p' CITATION.cff)
+            if [ "$commit" = "$(git rev-parse HEAD)" ]; then
               echo "VERSION=${last}" >> "$GITHUB_ENV"
             else
               echo "VERSION=${last} + later edits" >> "$GITHUB_ENV"

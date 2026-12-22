@@ -24,5 +24,16 @@ keywords:
   - gene-disease validity
   - Mondo
   - rare disease
-version: "v2026.11.1"
-date-released: "2026-11-20"
+# The current release. v2026.12 was published to Zenodo directly, with no
+# GitHub release or tag: "commit" is the commit its files were built from.
+# Update all four lines (and the version DOI) with each release.
+version: "v2026.12"
+date-released: "2026-12-06"
+commit: "535646ecc9896cf15fd9ad71af8aca3f984fa144"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24907395"
+    description: "This version (v2026.12)"
+  - type: doi
+    value: "10.5281/zenodo.23371750"
+    description: "All versions; resolves to the latest"
