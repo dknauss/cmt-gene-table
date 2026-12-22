@@ -2,7 +2,7 @@
 
 ## 2026-12-21 (Search: Ratings, Older Names, and the Additional Genes)
 
-A reader reported five search problems on December 21 (#40 to #44). The search rules now live in one file, `site/gene-search.js`, which the data page builds in and cmt.blog's filter copies, so the same search follows the same rules on both pages. `tools/check-search-copy.py` compares the two, and the `validate` workflow runs it and the new tests in `tests/gene-search.test.mjs`.
+A reader reported five search problems on December 21 (#40 to #44). The search rules now live in one file, `site/gene-search.js`, which the data page builds in and cmt.blog's filter copies, so the same search follows the same rules on both pages. cmt-blog-site's CI checks that its copy matches this repository's main branch (`tools/check-search-copy.py` does the same locally), and the `validate` workflow runs the new tests in `tests/gene-search.test.mjs`.
 
 - The data page finds ratings, plain-language notes, and trials (Definitive finds every Definitive row), and has Rating, Inheritance, and “Has trials” filters (#40).
 - A search that also matches the additional-genes list says so under the search box and in the row count, with a link that shows those genes. CMT4D now leads to NDRG1 (#41).
